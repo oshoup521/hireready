@@ -1,3 +1,4 @@
+import { ChevronDown } from 'lucide-react'
 import { useState } from 'react'
 import './DetailPanel.css'
 
@@ -19,17 +20,25 @@ export default function DetailPanel({ title, color, children }) {
         className="detail-panel-toggle"
         onClick={() => setOpen((o) => !o)}
         type="button"
+        aria-expanded={open}
         style={{ '--dp-color': color || 'var(--text-secondary)' }}
       >
         <span className="detail-panel-title">{title}</span>
-        <span className="detail-panel-chevron">{open ? '▲' : '▼'}</span>
+        <ChevronDown size={14} className={`detail-panel-chevron${open ? ' detail-panel-chevron--open' : ''}`} aria-hidden="true" />
       </button>
 
-      {open && (
-        <div className="detail-panel-body">
-          {children}
+      {/* Always mounted so it can animate open/closed (grid 0fr → 1fr);
+          inert keeps hidden content out of tab order and screen readers */}
+      <div
+        className={`detail-panel-collapse${open ? ' detail-panel-collapse--open' : ''}`}
+        inert={open ? undefined : ''}
+      >
+        <div className="detail-panel-collapse-inner">
+          <div className="detail-panel-body">
+            {children}
+          </div>
         </div>
-      )}
+      </div>
     </div>
   )
 }

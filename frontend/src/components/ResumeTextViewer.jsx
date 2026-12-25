@@ -1,4 +1,5 @@
 import { useState, useMemo } from 'react'
+import { Briefcase, ChevronLeft, ChevronRight, CircleCheck, FileText, Wand2 } from 'lucide-react'
 import './ResumeTextViewer.css'
 
 // ---------------------------------------------------------------------------
@@ -85,7 +86,7 @@ function AnnotatedLine({ line, annotations, quantifiedLines, onRewriteRequest })
 
   return (
     <div className={`atv-line${quantified ? ' atv-line--quantified' : ''}${onRewriteRequest ? ' atv-line--rewritable' : ''}`}>
-      {quantified && <span className="atv-quant-badge" title="Quantified achievement">✅</span>}
+      {quantified && <span className="atv-quant-badge" title="Quantified achievement"><CircleCheck size={13} aria-hidden="true" /></span>}
       {segs.map((s, i) => <Seg key={i} text={s.text} type={s.type} />)}
       {onRewriteRequest && (
         <button
@@ -94,7 +95,7 @@ function AnnotatedLine({ line, annotations, quantifiedLines, onRewriteRequest })
           type="button"
           title="AI-rewrite this bullet"
           aria-label="Rewrite bullet with AI Coach"
-        >✏️</button>
+        ><Wand2 size={13} aria-hidden="true" /></button>
       )}
     </div>
   )
@@ -154,9 +155,9 @@ export default function ResumeTextViewer({ report, collapsed, onToggle, onRewrit
   if (collapsed) {
     return (
       <button className="atv-expand-btn" onClick={onToggle} type="button" aria-label="Show ATS text view">
-        <span className="atv-expand-icon">📄</span>
+        <span className="atv-expand-icon" aria-hidden="true"><FileText size={15} /></span>
         <span className="atv-expand-label">ATS Text</span>
-        <span className="atv-expand-arrow">▶</span>
+        <span className="atv-expand-arrow" aria-hidden="true"><ChevronRight size={14} /></span>
       </button>
     )
   }
@@ -178,14 +179,14 @@ export default function ResumeTextViewer({ report, collapsed, onToggle, onRewrit
                 onClick={() => setActiveTab('resume')}
                 type="button"
               >
-                📄 Resume
+                <FileText size={13} aria-hidden="true" /> Resume
               </button>
               <button
                 className={`atv-tab${activeTab === 'jd' ? ' atv-tab--active' : ''}`}
                 onClick={() => setActiveTab('jd')}
                 type="button"
               >
-                📋 Job Description
+                <Briefcase size={13} aria-hidden="true" /> Job description
               </button>
             </div>
           )}
@@ -197,7 +198,7 @@ export default function ResumeTextViewer({ report, collapsed, onToggle, onRewrit
           type="button"
           aria-label="Collapse text view"
         >
-          ◀ Hide
+          <ChevronLeft size={14} aria-hidden="true" /> Hide
         </button>
       </div>
 
@@ -209,7 +210,7 @@ export default function ResumeTextViewer({ report, collapsed, onToggle, onRewrit
           : <>
               <span className="atv-legend-item atv-legend--weak">weak verb</span>
               <span className="atv-legend-item atv-legend--strong">strong verb</span>
-              <span className="atv-legend-item atv-legend--quantified">quantified ✅</span>
+              <span className="atv-legend-item atv-legend--quantified">quantified</span>
             </>
         }
       </div>

@@ -13,7 +13,7 @@ export default function ScoreRing({ score, compact = false }) {
   // Animate the score counter on mount
   useEffect(() => {
     let frame
-    const duration = 800  // ms
+    const duration = 1100  // ms
     const start = performance.now()
 
     function tick(now) {
@@ -34,7 +34,8 @@ export default function ScoreRing({ score, compact = false }) {
   // SVG circle parameters — compact mode uses a smaller ring
   const radius = compact ? 42 : 70
   const circumference = 2 * Math.PI * radius
-  const strokeDashoffset = circumference - (score / 100) * circumference
+  // Arc follows the counting number so ring and digits fill together
+  const strokeDashoffset = circumference - (animatedScore / 100) * circumference
 
   // Colour based on score range
   function getColor() {
@@ -66,7 +67,7 @@ export default function ScoreRing({ score, compact = false }) {
           className="ring-track"
           cx={cx} cy={cy} r={radius}
           fill="none"
-          stroke="var(--border)"
+          stroke="var(--bg-secondary)"
           strokeWidth={compact ? 8 : 10}
         />
         {/* Animated progress arc */}

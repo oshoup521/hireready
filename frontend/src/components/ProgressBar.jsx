@@ -6,9 +6,21 @@ import './ProgressBar.css'
  * Props:
  *   label {string}  Display label (e.g., "Keyword Match")
  *   score {number}  0–100
- *   color {string}  CSS color string (e.g., "var(--accent)")
+ *   color {string}  Optional override. By default the colour follows the
+ *                   score (red < 50, amber < 75, green ≥ 75) so every bar
+ *                   in the report speaks the same language.
+ *   hint  {string}  Optional one-line explanation under the bar
  */
+
+// Same thresholds as ScoreRing, so bars and ring always agree
+function toneFor(score) {
+  if (score < 50) return 'var(--danger)'
+  if (score < 75) return 'var(--warning)'
+  return 'var(--success)'
+}
+
 export default function ProgressBar({ label, score, color, hint }) {
+  const tone = color || toneFor(score)
   const fillRef = useRef(null)
 
   // Animate the bar width on mount using requestAnimationFrame
@@ -32,7 +44,7 @@ export default function ProgressBar({ label, score, color, hint }) {
       {/* Label row */}
       <div className="progress-label-row">
         <span className="progress-label">{label}</span>
-        <span className="progress-score" style={{ color }}>{score}%</span>
+        <span className="progress-score" style={{ color: tone }}>{score}%</span>
       </div>
 
       {/* Track and fill */}
@@ -40,7 +52,7 @@ export default function ProgressBar({ label, score, color, hint }) {
         <div
           ref={fillRef}
           className="progress-fill"
-          style={{ backgroundColor: color, width: 0 }}
+          style={{ backgroundColor: tone, width: 0 }}
           role="progressbar"
           aria-valuenow={score}
           aria-valuemin={0}

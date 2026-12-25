@@ -9,17 +9,18 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  margin-bottom: 1rem;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
 }
 
 .analyzing-for-badge {
-  font-size: 0.78rem;
+  font-size: var(--fs-sm);
   color: var(--text-secondary);
-  background: var(--bg-secondary);
+  background: var(--bg-card);
   border: 1px solid var(--border);
-  border-radius: 999px;
-  padding: 0.3rem 0.9rem;
+  border-radius: var(--radius-full);
+  padding: 0.25rem 0.8rem;
+  box-shadow: var(--shadow-sm);
 }
 
 .analyzing-for-badge strong {
@@ -27,29 +28,36 @@
 }
 
 .mode-badge {
-  display: inline-block;
-  padding: 0.3rem 0.9rem;
-  border-radius: 999px;
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.8rem;
+  border-radius: var(--radius-full);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  box-shadow: var(--shadow-sm);
 }
 
 .mode-badge--ats {
-  background: color-mix(in srgb, var(--success) 15%, transparent);
-  color: var(--success);
-  border: 1px solid color-mix(in srgb, var(--success) 30%, transparent);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
 }
 
 .mode-badge--jd {
-  background: color-mix(in srgb, var(--accent) 15%, transparent);
-  color: var(--accent-light);
-  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
 }
 
 /* Score ring card — centered layout */
 .score-ring-card {
   text-align: center;
+  padding-top: var(--space-8);
+  padding-bottom: var(--space-6);
+  background:
+    radial-gradient(60% 80% at 50% 0%, var(--hero-glow), transparent 70%),
+    var(--bg-card);
 }
 
 /* Word count metadata row */
@@ -57,10 +65,11 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 0.5rem;
-  margin-top: 1rem;
-  font-size: 0.78rem;
-  color: var(--text-secondary);
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+  font-size: var(--fs-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-tertiary);
 }
 
 .wc-sep {
@@ -114,11 +123,12 @@
 .heatmap-pill {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  font-size: 0.78rem;
+  gap: 0.4rem;
+  height: 26px;
+  font-size: var(--fs-sm);
   font-weight: 500;
-  padding: 0.3rem 0.7rem;
-  border-radius: 999px;
+  padding: 0 0.65rem;
+  border-radius: var(--radius-sm);
   border: 1px solid transparent;
 }
 
@@ -183,22 +193,28 @@
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: var(--space-2);
 }
 
 .suggestion-item {
   display: flex;
   align-items: flex-start;
-  gap: 0.6rem;
-  font-size: 0.875rem;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  font-size: var(--fs-base);
   color: var(--text-primary);
-  line-height: 1.5;
+  line-height: 1.55;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  transition: border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
 }
 
 .suggestion-bullet {
   flex-shrink: 0;
-  font-size: 0.9rem;
-  margin-top: 0.05rem;
+  display: inline-flex;
+  margin-top: 2px;
+  color: var(--warning);
 }
 
 .suggestion-text {
@@ -208,35 +224,43 @@
 /* Copy-to-clipboard button on each suggestion */
 .copy-btn {
   flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
   background: transparent;
-  border: 1px solid var(--border);
-  color: var(--text-secondary);
-  font-size: 0.78rem;
-  padding: 0.2rem 0.45rem;
-  border-radius: 5px;
+  border: 1px solid transparent;
+  color: var(--text-tertiary);
+  border-radius: var(--radius-sm);
   cursor: pointer;
-  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
-  line-height: 1;
-  margin-top: 0.1rem;
+  transition: color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
   align-self: flex-start;
+  margin-top: -2px;
 }
 
 .copy-btn:hover {
-  color: var(--accent-light);
-  border-color: var(--accent);
+  color: var(--text-primary);
+  background: var(--bg-card);
+  border-color: var(--border);
 }
 
 .copy-btn--copied {
   color: var(--success);
-  border-color: var(--success);
+  border-color: color-mix(in srgb, var(--success) 40%, transparent);
   background: color-mix(in srgb, var(--success) 10%, transparent);
 }
 
 /* Job title hint (defined here so it's printed) */
 .title-hint {
-  font-size: 0.78rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: var(--fs-sm);
   color: var(--text-secondary);
-  margin-top: 0.4rem;
+  margin-top: calc(-1 * var(--space-2));
+  margin-bottom: var(--space-4);
 }
 
 .title-hint strong {
@@ -245,50 +269,48 @@
 
 /* Rewrite suggestions */
 .rewrites-intro {
-  font-size: 0.8rem;
+  font-size: var(--fs-sm);
   color: var(--text-secondary);
-  margin-bottom: 0.85rem;
+  margin-bottom: var(--space-4);
 }
 
 .rewrites-list {
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
+  gap: var(--space-3);
 }
 
 .rewrite-item {
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   overflow: hidden;
 }
 
 .rewrite-row {
   display: flex;
   align-items: flex-start;
-  gap: 0.6rem;
-  padding: 0.6rem 0.75rem;
-  font-size: 0.8rem;
-  line-height: 1.5;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  font-size: var(--fs-sm);
+  line-height: 1.55;
 }
 
 .rewrite-row--before {
-  background: color-mix(in srgb, var(--danger) 6%, var(--bg-secondary));
+  background: var(--bg-secondary);
   border-bottom: 1px solid var(--border);
 }
 
 .rewrite-row--after {
-  background: color-mix(in srgb, var(--success) 6%, var(--bg-secondary));
+  background: var(--bg-card);
 }
 
 .rewrite-label {
-  font-size: 0.68rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.07em;
-  padding: 0.15rem 0.45rem;
-  border-radius: 4px;
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  padding: 0.1rem 0.45rem;
+  border-radius: var(--radius-sm);
   flex-shrink: 0;
-  margin-top: 0.1rem;
+  margin-top: 1px;
 }
 
 .rewrite-label--before {
@@ -350,80 +372,97 @@
 
 /* ── Share score button (below score ring) ── */
 .share-score-btn {
-  margin-top: 1rem;
-  background: transparent;
-  border: 1px solid var(--accent);
-  color: var(--accent-light);
-  font-size: 0.8rem;
-  font-weight: 600;
-  padding: 0.4rem 1.1rem;
-  border-radius: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 32px;
+  margin-top: var(--space-4);
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-sm);
   cursor: pointer;
-  transition: background 0.15s, color 0.15s;
+  transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
 }
 
 .share-score-btn:hover {
-  background: var(--accent);
-  color: #fff;
+  background: var(--bg-elevated);
+  border-color: var(--text-tertiary);
 }
 
 /* ── Readability hint ── */
 .readability-hint {
-  font-size: 0.78rem;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  font-size: var(--fs-sm);
   color: var(--text-secondary);
-  margin-top: 0.4rem;
-  margin-bottom: 0.75rem;
+  margin-top: calc(-1 * var(--space-2));
+  margin-bottom: var(--space-4);
 }
 
 /* ── Buzzword section ── */
 .buzzword-section {
-  margin-top: 0.75rem;
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border);
 }
 
 .buzzword-header {
   display: flex;
   align-items: center;
-  gap: 0.4rem;
-  margin-bottom: 0.4rem;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
 }
 
 .buzzword-icon {
-  font-size: 0.9rem;
-}
-
-.buzzword-title {
-  font-size: 0.85rem;
-  font-weight: 600;
+  display: inline-flex;
   color: var(--warning);
 }
 
+.buzzword-title {
+  font-size: var(--fs-base);
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
 .buzzword-desc {
-  font-size: 0.78rem;
+  font-size: var(--fs-sm);
   color: var(--text-secondary);
-  margin-bottom: 0.6rem;
+  margin-bottom: var(--space-3);
   line-height: 1.5;
 }
 
 .buzzword-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
+  gap: 6px;
 }
 
 .buzzword-badge {
-  background: color-mix(in srgb, var(--warning) 12%, transparent);
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  background: color-mix(in srgb, var(--warning) 10%, transparent);
   color: var(--warning);
-  border: 1px solid color-mix(in srgb, var(--warning) 30%, transparent);
-  font-size: 0.72rem;
+  border: 1px solid color-mix(in srgb, var(--warning) 25%, transparent);
+  font-size: var(--fs-xs);
   font-weight: 500;
-  padding: 0.2rem 0.5rem;
-  border-radius: 999px;
+  padding: 0 0.55rem;
+  border-radius: var(--radius-sm);
 }
 
 /* ── Cover letter hints ── */
 .cl-hint {
-  font-size: 0.78rem;
-  margin-top: 0.35rem;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  font-size: var(--fs-sm);
+  margin-top: var(--space-2);
 }
 
 .cl-hint--matched {
@@ -438,8 +477,11 @@
 /* Experience Fit section                                                 */
 /* ---------------------------------------------------------------------- */
 .exp-hint {
-  font-size: 0.82rem;
-  margin: 0.5rem 0 0.9rem;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  font-size: var(--fs-sm);
+  margin: calc(-1 * var(--space-2)) 0 var(--space-4);
   line-height: 1.5;
 }
 
@@ -458,24 +500,23 @@
 .seniority-chip {
   display: inline-flex;
   flex-direction: column;
-  gap: 0.15rem;
-  padding: 0.45rem 0.75rem;
-  border-radius: 8px;
+  gap: 2px;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
   border: 1px solid var(--border);
   background: var(--bg-secondary);
-  min-width: 110px;
+  min-width: 120px;
 }
 
 .seniority-chip-label {
-  font-size: 0.65rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--text-secondary);
+  font-size: var(--fs-xs);
+  color: var(--text-tertiary);
 }
 
 .seniority-chip-value {
-  font-size: 0.9rem;
+  font-size: var(--fs-md);
   font-weight: 600;
+  letter-spacing: -0.01em;
   color: var(--text-primary);
   text-transform: capitalize;
 }
@@ -497,24 +538,24 @@
 
 .seniority-warning {
   display: flex;
-  gap: 0.55rem;
+  gap: var(--space-2);
   align-items: flex-start;
-  padding: 0.65rem 0.8rem;
-  border-radius: 8px;
-  font-size: 0.8rem;
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  font-size: var(--fs-sm);
   line-height: 1.5;
-  margin-bottom: 0.5rem;
+  margin-bottom: var(--space-2);
 }
 
 .seniority-warning--hard {
-  background: color-mix(in srgb, var(--danger) 12%, transparent);
-  border: 1px solid color-mix(in srgb, var(--danger) 35%, transparent);
+  background: color-mix(in srgb, var(--danger) 8%, var(--bg-secondary));
+  border: 1px solid color-mix(in srgb, var(--danger) 30%, var(--border));
   color: var(--text-primary);
 }
 
 .seniority-warning--soft {
-  background: color-mix(in srgb, var(--warning) 12%, transparent);
-  border: 1px solid color-mix(in srgb, var(--warning) 35%, transparent);
+  background: color-mix(in srgb, var(--warning) 8%, var(--bg-secondary));
+  border: 1px solid color-mix(in srgb, var(--warning) 30%, var(--border));
   color: var(--text-primary);
 }
 
@@ -522,11 +563,11 @@
 
 .gap-item {
   display: flex;
-  gap: 0.5rem;
+  gap: var(--space-2);
   align-items: flex-start;
-  font-size: 0.8rem;
+  font-size: var(--fs-sm);
   color: var(--text-secondary);
-  padding: 0.25rem 0;
+  padding: var(--space-1) 0;
 }
 
 .gap-item strong { color: var(--text-primary); }
@@ -596,4 +637,59 @@
   .seniority-chip {
     flex: 1 1 100%;
   }
+}
+
+/* ---------------------------------------------------------------------- */
+/* Part 2 polish — icons, motion                                          */
+/* ---------------------------------------------------------------------- */
+.mode-badge .lucide { color: var(--accent-light); }
+
+.suggestion-item:hover {
+  border-color: var(--border-strong);
+}
+
+.share-score-btn:active { transform: scale(0.97); }
+
+.seniority-warning--hard .seniority-warning-icon { color: var(--danger); }
+.seniority-warning--soft .seniority-warning-icon { color: var(--warning); }
+.seniority-warning-icon { display: inline-flex; margin-top: 2px; }
+
+.exp-hint .lucide,
+.cl-hint .lucide,
+.readability-hint .lucide { margin-top: 2px; }
+
+.inline-icon--ok   { color: var(--success); }
+.inline-icon--warn { color: var(--warning); }
+.inline-icon--bad  { color: var(--danger); }
+
+.gap-icon { display: inline-flex; margin-top: 2px; color: var(--warning); }
+.section-order-tip-icon { display: inline-flex; color: var(--accent-light); }
+
+/* Report cards rise in one after another instead of all at once */
+#report-card > .card,
+#report-card > .mode-badge-row,
+#report-card > .download-btn-wrapper {
+  animation: report-rise 0.5s var(--ease-out) both;
+}
+#report-card > :nth-child(2)  { animation-delay: 40ms; }
+#report-card > :nth-child(3)  { animation-delay: 80ms; }
+#report-card > :nth-child(4)  { animation-delay: 120ms; }
+#report-card > :nth-child(5)  { animation-delay: 160ms; }
+#report-card > :nth-child(6)  { animation-delay: 200ms; }
+#report-card > :nth-child(7)  { animation-delay: 240ms; }
+#report-card > :nth-child(8)  { animation-delay: 280ms; }
+#report-card > :nth-child(n+9) { animation-delay: 320ms; }
+
+@keyframes report-rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #report-card > * { animation: none !important; }
+}
+
+@media print {
+  #report-card > * { animation: none !important; opacity: 1 !important; transform: none !important; }
+  .score-ring-card { background: none !important; }
 }

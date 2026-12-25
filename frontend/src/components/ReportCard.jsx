@@ -1,5 +1,9 @@
 import { useState, useEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
+import {
+  AlertTriangle, ArrowUpDown, CalendarClock, Check, CircleCheck, CircleX,
+  Copy, FileSearch, Flag, Lightbulb, Rows3, Share2, ShieldCheck,
+} from 'lucide-react'
 import ScoreRing from './ScoreRing.jsx'
 import ProgressBar from './ProgressBar.jsx'
 import KeywordBadges from './KeywordBadges.jsx'
@@ -225,7 +229,9 @@ export default function ReportCard({ report, previousEntry }) {
       {/* Mode badge + JD role/company banner */}
       <div className="mode-badge-row">
         <span className={`mode-badge ${isResumeOnly ? 'mode-badge--ats' : 'mode-badge--jd'}`}>
-          {isResumeOnly ? '✅ ATS Check Only' : '📋 ATS vs Job Description'}
+          {isResumeOnly
+            ? <><ShieldCheck size={14} aria-hidden="true" /> ATS check only</>
+            : <><FileSearch size={14} aria-hidden="true" /> ATS vs job description</>}
         </span>
         {!isResumeOnly && (detected_jd_title || detected_company) && (
           <span className="analyzing-for-badge">
@@ -259,7 +265,7 @@ export default function ReportCard({ report, previousEntry }) {
           type="button"
           title="Generate a shareable score card"
         >
-          🎴 Share Score Card
+          <Share2 size={14} aria-hidden="true" /> Share score card
         </button>
       </div>
 
@@ -269,16 +275,16 @@ export default function ReportCard({ report, previousEntry }) {
 
         {/* Keyword Match only shown in JD-comparison mode */}
         {!isResumeOnly && (
-          <ProgressBar label="Keyword Match"   score={keyword_match_score}  color="var(--accent)"       hint={score_explanations?.keyword_match} />
+          <ProgressBar label="Keyword Match"   score={keyword_match_score}       hint={score_explanations?.keyword_match} />
         )}
 
-        <ProgressBar label="Skills"          score={skills_score}         color="var(--accent-light)" hint={score_explanations?.skills} />
-        <ProgressBar label="Experience"      score={experience_score}     color="var(--success)"      hint={score_explanations?.experience} />
-        <ProgressBar label="Education"       score={education_score}      color="var(--warning)"      hint={score_explanations?.education} />
+        <ProgressBar label="Skills"          score={skills_score} hint={score_explanations?.skills} />
+        <ProgressBar label="Experience"      score={experience_score}      hint={score_explanations?.experience} />
+        <ProgressBar label="Education"       score={education_score}      hint={score_explanations?.education} />
 
         {/* Sections structure only shown in ATS-only mode */}
         {isResumeOnly && sections_score != null && (
-          <ProgressBar label="Sections Structure" score={sections_score}  color="var(--accent)" />
+          <ProgressBar label="Sections Structure" score={sections_score} />
         )}
       </div>
 
@@ -288,31 +294,31 @@ export default function ReportCard({ report, previousEntry }) {
 
         {/* ATS Formatting */}
         {formatting_score != null && (
-          <ProgressBar label="ATS Formatting" score={formatting_score} color="var(--accent)" />
+          <ProgressBar label="ATS Formatting" score={formatting_score} />
         )}
         {formatting_issues?.length > 0 && (
           <DetailPanel title={`${formatting_issues.length} formatting issue(s)`} color="var(--warning)">
             {formatting_issues.map((issue, i) => (
-              <div key={i} className="detail-issue">⚠️ {issue}</div>
+              <div key={i} className="detail-issue"><AlertTriangle size={14} aria-hidden="true" /><span>{issue}</span></div>
             ))}
           </DetailPanel>
         )}
 
         {/* Grammar & Spelling */}
         {grammar_score != null && (
-          <ProgressBar label="Grammar & Spelling" score={grammar_score} color="var(--accent-light)" />
+          <ProgressBar label="Grammar & Spelling" score={grammar_score} />
         )}
         {grammar_issues?.length > 0 && (
           <DetailPanel title={`${grammar_issues.length} grammar issue(s)`} color="var(--warning)">
             {grammar_issues.map((issue, i) => (
-              <div key={i} className="detail-issue">⚠️ {issue}</div>
+              <div key={i} className="detail-issue"><AlertTriangle size={14} aria-hidden="true" /><span>{issue}</span></div>
             ))}
           </DetailPanel>
         )}
 
         {/* Action Verbs */}
         {action_verb_score != null && (
-          <ProgressBar label="Action Verbs" score={action_verb_score} color="var(--success)" />
+          <ProgressBar label="Action Verbs" score={action_verb_score} />
         )}
         {(strong_verbs_found?.length > 0 || weak_verbs_found?.length > 0) && (
           <DetailPanel title="Verb analysis" color="var(--text-secondary)">
@@ -337,12 +343,12 @@ export default function ReportCard({ report, previousEntry }) {
 
         {/* Quantification */}
         {quantification_score != null && (
-          <ProgressBar label="Quantified Achievements" score={quantification_score} color="var(--warning)" />
+          <ProgressBar label="Quantified Achievements" score={quantification_score} />
         )}
         {quantified_lines?.length > 0 && (
           <DetailPanel title={`${quantified_lines.length} quantified line(s) found`} color="var(--success)">
             {quantified_lines.map((line, i) => (
-              <div key={i} className="detail-quote">✅ {line}</div>
+              <div key={i} className="detail-quote"><Check size={14} aria-hidden="true" /><span>{line}</span></div>
             ))}
           </DetailPanel>
         )}
@@ -350,13 +356,13 @@ export default function ReportCard({ report, previousEntry }) {
         {/* Job Title Relevance (JD mode only) */}
         {!isResumeOnly && title_relevance_score != null && (
           <>
-            <ProgressBar label="Job Title Relevance" score={title_relevance_score} color={job_title_match ? 'var(--success)' : 'var(--danger)'} />
+            <ProgressBar label="Job Title Relevance" score={title_relevance_score} />
             {detected_jd_title && (
               <p className="title-hint">
                 Detected JD role: <strong>{detected_jd_title}</strong>
                 {job_title_match
-                  ? ' — mentioned in your resume ✅'
-                  : ' — not clearly mentioned in your resume ❌'}
+                  ? <> — mentioned in your resume <CircleCheck size={14} className="inline-icon inline-icon--ok" aria-hidden="true" /></>
+                  : <> — not clearly mentioned in your resume <CircleX size={14} className="inline-icon inline-icon--bad" aria-hidden="true" /></>}
               </p>
             )}
           </>
@@ -366,7 +372,7 @@ export default function ReportCard({ report, previousEntry }) {
         {bullet_density_issues?.length > 0 && (
           <DetailPanel title={`${bullet_density_issues.length} bullet-density issue(s)`} color="var(--warning)">
             {bullet_density_issues.map((issue, i) => (
-              <div key={i} className="detail-issue">📄 {issue}</div>
+              <div key={i} className="detail-issue"><Rows3 size={14} aria-hidden="true" /><span>{issue}</span></div>
             ))}
           </DetailPanel>
         )}
@@ -384,12 +390,14 @@ export default function ReportCard({ report, previousEntry }) {
               <ProgressBar
                 label={`Years-of-Experience Fit (${required_years}+ yrs required)`}
                 score={years_fit_score ?? 0}
-                color={years_match ? 'var(--success)' : 'var(--danger)'}
               />
               <p className={`exp-hint ${years_match ? 'exp-hint--ok' : 'exp-hint--miss'}`}>
-                {years_match
-                  ? `✅ You show ${candidate_years.toFixed(1)} years — meets the ${required_years}+ requirement.`
-                  : `❌ JD requires ${required_years}+ years; your resume shows ${candidate_years.toFixed(1)} (${experience_gap_years} yr gap).`}
+                {years_match ? <CircleCheck size={15} aria-hidden="true" /> : <CircleX size={15} aria-hidden="true" />}
+                <span>
+                  {years_match
+                    ? `You show ${candidate_years.toFixed(1)} years — meets the ${required_years}+ requirement.`
+                    : `JD requires ${required_years}+ years; your resume shows ${candidate_years.toFixed(1)} (${experience_gap_years} yr gap).`}
+                </span>
               </p>
             </>
           )}
@@ -397,9 +405,12 @@ export default function ReportCard({ report, previousEntry }) {
           {/* ATS-only mode — just show candidate years + implied seniority */}
           {isResumeOnly && candidate_years > 0 && (
             <p className="exp-hint exp-hint--ok">
-              📅 <strong>{candidate_years.toFixed(1)} years</strong> of experience detected
-              {positions_found > 0 && ` across ${positions_found} position${positions_found === 1 ? '' : 's'}`}
-              {implied_seniority && ` — reads as ${implied_seniority}-level.`}
+              <CalendarClock size={15} aria-hidden="true" />
+              <span>
+                <strong>{candidate_years.toFixed(1)} years</strong> of experience detected
+                {positions_found > 0 && ` across ${positions_found} position${positions_found === 1 ? '' : 's'}`}
+                {implied_seniority && ` — reads as ${implied_seniority}-level.`}
+              </span>
             </p>
           )}
 
@@ -424,7 +435,7 @@ export default function ReportCard({ report, previousEntry }) {
           {/* Seniority warning */}
           {seniority_warning && (
             <div className={`seniority-warning ${seniority_mismatch ? 'seniority-warning--hard' : 'seniority-warning--soft'}`}>
-              <span className="seniority-warning-icon">{seniority_mismatch ? '🚩' : '⚠️'}</span>
+              <span className="seniority-warning-icon" aria-hidden="true">{seniority_mismatch ? <Flag size={15} /> : <AlertTriangle size={15} />}</span>
               <span>{seniority_warning}</span>
             </div>
           )}
@@ -434,7 +445,7 @@ export default function ReportCard({ report, previousEntry }) {
             <DetailPanel title={`${employment_gaps.length} employment gap${employment_gaps.length === 1 ? '' : 's'} detected`} color="var(--warning)">
               {employment_gaps.map((g, i) => (
                 <div key={i} className="gap-item">
-                  <span className="gap-icon">📅</span>
+                  <span className="gap-icon" aria-hidden="true"><CalendarClock size={14} /></span>
                   <span>
                     <strong>{g.gap_months} months</strong> between{' '}
                     <strong>{g.after}</strong> and <strong>{g.before}</strong>.
@@ -487,7 +498,7 @@ export default function ReportCard({ report, previousEntry }) {
           <ul className="section-order-tips">
             {section_order_suggestions.map((tip, i) => (
               <li key={i} className="section-order-tip">
-                <span className="section-order-tip-icon">🔀</span>
+                <span className="section-order-tip-icon" aria-hidden="true"><ArrowUpDown size={14} /></span>
                 {tip}
               </li>
             ))}
@@ -501,7 +512,7 @@ export default function ReportCard({ report, previousEntry }) {
         <ul className="suggestions-list">
           {suggestions.map((tip, idx) => (
             <li key={idx} className="suggestion-item">
-              <span className="suggestion-bullet">💡</span>
+              <span className="suggestion-bullet" aria-hidden="true"><Lightbulb size={15} /></span>
               <span className="suggestion-text">{tip}</span>
               <button
                 className={`copy-btn ${copiedIdx === idx ? 'copy-btn--copied' : ''}`}
@@ -510,7 +521,7 @@ export default function ReportCard({ report, previousEntry }) {
                 aria-label="Copy suggestion"
                 type="button"
               >
-                {copiedIdx === idx ? '✓' : '⎘'}
+                {copiedIdx === idx ? <Check size={14} /> : <Copy size={14} />}
               </button>
             </li>
           ))}
@@ -540,7 +551,7 @@ export default function ReportCard({ report, previousEntry }) {
                     title="Copy rewritten version"
                     type="button"
                   >
-                    {copiedIdx === `rw-${idx}` ? '✓' : '⎘'}
+                    {copiedIdx === `rw-${idx}` ? <Check size={14} /> : <Copy size={14} />}
                   </button>
                 </div>
               </div>
@@ -560,16 +571,22 @@ export default function ReportCard({ report, previousEntry }) {
               <ProgressBar
                 label="Readability (Flesch Reading Ease)"
                 score={readability_score}
-                color={readability_score >= 60 ? 'var(--success)' : readability_score >= 40 ? 'var(--warning)' : 'var(--danger)'}
               />
               <p className="readability-hint">
-                {readability_score >= 70
-                  ? '✅ Very easy to read — great for broad audiences.'
-                  : readability_score >= 60
-                  ? '✅ Standard / plain English — good readability.'
+                {readability_score >= 60
+                  ? <CircleCheck size={15} className="inline-icon inline-icon--ok" aria-hidden="true" />
                   : readability_score >= 40
-                  ? '⚠️ Somewhat complex — consider simplifying long sentences.'
-                  : '❌ Difficult to read — shorten sentences and use simpler vocabulary.'}
+                  ? <AlertTriangle size={15} className="inline-icon inline-icon--warn" aria-hidden="true" />
+                  : <CircleX size={15} className="inline-icon inline-icon--bad" aria-hidden="true" />}
+                <span>
+                  {readability_score >= 70
+                    ? 'Very easy to read — great for broad audiences.'
+                    : readability_score >= 60
+                    ? 'Standard / plain English — good readability.'
+                    : readability_score >= 40
+                    ? 'Somewhat complex — consider simplifying long sentences.'
+                    : 'Difficult to read — shorten sentences and use simpler vocabulary.'}
+                </span>
               </p>
             </>
           )}
@@ -578,7 +595,7 @@ export default function ReportCard({ report, previousEntry }) {
           {buzzwords_found?.length > 0 && (
             <div className="buzzword-section">
               <div className="buzzword-header">
-                <span className="buzzword-icon">🚩</span>
+                <span className="buzzword-icon" aria-hidden="true"><Flag size={15} /></span>
                 <span className="buzzword-title">Buzzwords Detected ({buzzwords_found.length})</span>
               </div>
               <p className="buzzword-desc">
@@ -601,16 +618,17 @@ export default function ReportCard({ report, previousEntry }) {
           <ProgressBar
             label="Cover Letter JD Match"
             score={cover_letter_score}
-            color="var(--accent)"
           />
           {cover_letter_matched?.length > 0 && (
             <p className="cl-hint cl-hint--matched">
-              ✅ Matched {cover_letter_matched.length} JD keywords in cover letter.
+              <CircleCheck size={15} aria-hidden="true" />
+              <span>Matched {cover_letter_matched.length} JD keywords in cover letter.</span>
             </p>
           )}
           {cover_letter_missing?.length > 0 && (
             <p className="cl-hint cl-hint--missing">
-              ❌ Missing keywords: {cover_letter_missing.slice(0, 5).join(', ')}{cover_letter_missing.length > 5 ? ` +${cover_letter_missing.length - 5} more` : ''}.
+              <CircleX size={15} aria-hidden="true" />
+              <span>Missing keywords: {cover_letter_missing.slice(0, 5).join(', ')}{cover_letter_missing.length > 5 ? ` +${cover_letter_missing.length - 5} more` : ''}.</span>
             </p>
           )}
         </div>

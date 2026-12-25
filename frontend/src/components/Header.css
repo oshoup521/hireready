@@ -112,6 +112,11 @@
   object-fit: contain;
 }
 
+body.dark .header-icon,
+body.dark .backend-gate-logo {
+  filter: brightness(1.7) saturate(1.1);
+}
+
 .header-logo {
   font-size: var(--fs-md);
   font-weight: 600;

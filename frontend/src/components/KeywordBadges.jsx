@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
+import { Check, ChevronDown, CircleCheck, CirclePlus, CircleX, Copy, KeyRound } from 'lucide-react'
 import './KeywordBadges.css'
 
 const MAX_DISPLAY = 20  // Max badges per section before showing "+N more"
@@ -56,7 +57,7 @@ export default function KeywordBadges({ matched, missing, extra, resumeOnlyKeywo
     return (
       <div className="keyword-badges-wrapper">
         <BadgeGroup
-          icon="🔑"
+          icon={<KeyRound size={15} />}
           title="Detected Keywords"
           keywords={resumeOnlyKeywords}
           variant="extra"
@@ -69,13 +70,13 @@ export default function KeywordBadges({ matched, missing, extra, resumeOnlyKeywo
   return (
     <div className="keyword-badges-wrapper">
       <BadgeGroup
-        icon="✅"
+        icon={<CircleCheck size={15} />}
         title="Matched Keywords"
         keywords={matched}
         variant="matched"
       />
       <BadgeGroup
-        icon="❌"
+        icon={<CircleX size={15} />}
         title="Missing Keywords"
         keywords={missing}
         variant="missing"
@@ -90,7 +91,9 @@ export default function KeywordBadges({ matched, missing, extra, resumeOnlyKeywo
                 aria-expanded={copyMenuOpen}
                 title="Copy missing keywords"
               >
-                {copiedFormat ? '✓ Copied!' : `⎘ Copy all (${missing.length}) ▾`}
+                {copiedFormat
+                  ? <><Check size={13} aria-hidden="true" /> Copied</>
+                  : <><Copy size={13} aria-hidden="true" /> Copy all ({missing.length}) <ChevronDown size={13} aria-hidden="true" /></>}
               </button>
               {copyMenuOpen && (
                 <div className="copy-missing-menu" role="menu">
@@ -128,7 +131,7 @@ export default function KeywordBadges({ matched, missing, extra, resumeOnlyKeywo
         }
       />
       <BadgeGroup
-        icon="➕"
+        icon={<CirclePlus size={15} />}
         title="Extra Keywords"
         keywords={extra}
         variant="extra"
@@ -140,20 +143,22 @@ export default function KeywordBadges({ matched, missing, extra, resumeOnlyKeywo
 /**
  * BadgeGroup — One labelled group of keyword pills.
  * Props:
- *   icon     {string}
+ *   icon     {ReactNode}
  *   title    {string}
  *   keywords {string[]}
  *   variant  {"matched"|"missing"|"extra"}
  *   action   {ReactNode}  Optional action element rendered in the header
  */
 function BadgeGroup({ icon, title, keywords, variant, action }) {
-  const shown = keywords.slice(0, MAX_DISPLAY)
-  const remaining = keywords.length - shown.length
+  // Long lists start collapsed; "+N more" expands them in place
+  const [expanded, setExpanded] = useState(false)
+  const shown = expanded ? keywords : keywords.slice(0, MAX_DISPLAY)
+  const remaining = keywords.length - Math.min(keywords.length, MAX_DISPLAY)
 
   return (
     <div className="badge-group">
       <div className="badge-group-header">
-        <span className="badge-icon">{icon}</span>
+        <span className={`badge-icon badge-icon--${variant}`} aria-hidden="true">{icon}</span>
         <span className="badge-group-title">{title}</span>
         <span className="badge-count">{keywords.length}</span>
         {action && <span className="badge-group-action">{action}</span>}
@@ -170,9 +175,14 @@ function BadgeGroup({ icon, title, keywords, variant, action }) {
               </span>
             ))}
             {remaining > 0 && (
-              <span className={`badge badge--${variant} badge--more`}>
-                +{remaining} more
-              </span>
+              <button
+                type="button"
+                className="badge badge--more"
+                onClick={() => setExpanded((e) => !e)}
+                aria-expanded={expanded}
+              >
+                {expanded ? 'Show less' : `+${remaining} more`}
+              </button>
             )}
           </>
         )}

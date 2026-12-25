@@ -12,10 +12,12 @@
 .hero::before {
   content: '';
   position: absolute;
-  inset: -40% 10% auto;
-  height: 320px;
-  background: radial-gradient(closest-side, var(--hero-glow), transparent);
-  filter: blur(20px);
+  left: 50%;
+  top: -120px;
+  width: min(900px, 100vw);
+  height: 420px;
+  transform: translateX(-50%);
+  background: radial-gradient(50% 50% at 50% 50%, var(--hero-glow) 0%, transparent 100%);
   pointer-events: none;
   z-index: -1;
 }

@@ -28,8 +28,41 @@
 }
 
 .diff-icon {
-  font-size: 1.35rem;
-  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+}
+
+.diff-chevron {
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.diff-chevron--open {
+  transform: rotate(180deg);
+}
+
+.diff-arrow-sep {
+  color: var(--text-tertiary);
+}
+
+.diff-chip,
+.diff-overall-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.diff-section-line span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
 }
 
 .diff-header-text {
@@ -92,9 +125,9 @@
   color: var(--text-secondary);
   width: 26px;
   height: 26px;
-  border-radius: 6px;
-  font-size: 0.75rem;
+  border-radius: var(--radius-sm);
   cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -103,13 +136,8 @@
 
 .diff-toggle-btn:hover,
 .diff-close-btn:hover {
-  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  background: var(--bg-secondary);
   color: var(--text-primary);
-}
-
-.diff-close-btn {
-  font-size: 1.1rem;
-  line-height: 1;
 }
 
 .diff-body {

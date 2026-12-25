@@ -1,3 +1,7 @@
+import {
+  AlertTriangle, ArrowRight, ChevronDown, CircleCheck, CircleX, History,
+  Minus, Plus, TrendingDown, TrendingUp, X,
+} from 'lucide-react'
 import { useState } from 'react'
 import './ScoreDiff.css'
 
@@ -23,17 +27,17 @@ function MetricRow({ label, data }) {
   if (!data) return null
   const { current, previous, diff } = data
   const cls = diff > 0 ? 'up' : diff < 0 ? 'down' : 'same'
-  const arrow = diff > 0 ? '▲' : diff < 0 ? '▼' : '•'
+  const Arrow = diff > 0 ? TrendingUp : diff < 0 ? TrendingDown : Minus
   const sign = diff > 0 ? '+' : ''
   return (
     <div className="diff-metric-row">
       <span className="diff-metric-label">{label}</span>
       <span className="diff-metric-values">
         <span className="diff-prev">{previous}</span>
-        <span className="diff-arrow-sep">→</span>
+        <ArrowRight size={12} className="diff-arrow-sep" aria-hidden="true" />
         <span className="diff-curr">{current}</span>
         <span className={`diff-chip diff-chip--${cls}`}>
-          {arrow} {sign}{diff}
+          <Arrow size={12} aria-hidden="true" /> {sign}{diff}
         </span>
       </span>
     </div>
@@ -75,19 +79,19 @@ export default function ScoreDiff({ current, previous, previousLabel }) {
   const newlyMissing = missingDiff.added
 
   const overallCls = overall.diff > 0 ? 'up' : overall.diff < 0 ? 'down' : 'same'
-  const overallArrow = overall.diff > 0 ? '▲' : overall.diff < 0 ? '▼' : '•'
+  const OverallArrow = overall.diff > 0 ? TrendingUp : overall.diff < 0 ? TrendingDown : Minus
   const overallSign = overall.diff > 0 ? '+' : ''
 
   return (
     <div className={`score-diff score-diff--${overallCls}`}>
       <div className="diff-header">
         <div className="diff-header-left">
-          <span className="diff-icon">{overall.diff > 0 ? '📈' : overall.diff < 0 ? '📉' : '🔁'}</span>
+          <span className="diff-icon" aria-hidden="true"><History size={16} /></span>
           <div className="diff-header-text">
             <div className="diff-title">
               Compared to previous run
               <span className={`diff-overall-chip diff-overall-chip--${overallCls}`}>
-                {overallArrow} {overallSign}{overall.diff}
+                <OverallArrow size={12} aria-hidden="true" /> {overallSign}{overall.diff}
               </span>
             </div>
             {previousLabel && (
@@ -102,7 +106,7 @@ export default function ScoreDiff({ current, previous, previousLabel }) {
             type="button"
             aria-label={expanded ? 'Collapse diff' : 'Expand diff'}
           >
-            {expanded ? '▲' : '▼'}
+            <ChevronDown size={16} className={`diff-chevron${expanded ? ' diff-chevron--open' : ''}`} aria-hidden="true" />
           </button>
           <button
             className="diff-close-btn"
@@ -111,7 +115,7 @@ export default function ScoreDiff({ current, previous, previousLabel }) {
             aria-label="Dismiss diff"
             title="Hide comparison"
           >
-            ×
+            <X size={16} aria-hidden="true" />
           </button>
         </div>
       </div>
@@ -129,7 +133,7 @@ export default function ScoreDiff({ current, previous, previousLabel }) {
             <div className="diff-keywords">
               {newlyMatched.length > 0 && (
                 <KeywordDiffGroup
-                  icon="✅"
+                  icon={<CircleCheck size={14} />}
                   title={`New matches (${newlyMatched.length})`}
                   keywords={newlyMatched}
                   variant="added"
@@ -137,7 +141,7 @@ export default function ScoreDiff({ current, previous, previousLabel }) {
               )}
               {lostMatches.length > 0 && (
                 <KeywordDiffGroup
-                  icon="⚠️"
+                  icon={<AlertTriangle size={14} />}
                   title={`Matches lost (${lostMatches.length})`}
                   keywords={lostMatches}
                   variant="removed"
@@ -145,7 +149,7 @@ export default function ScoreDiff({ current, previous, previousLabel }) {
               )}
               {newlyMissing.length > 0 && (
                 <KeywordDiffGroup
-                  icon="❌"
+                  icon={<CircleX size={14} />}
                   title={`Newly missing (${newlyMissing.length})`}
                   keywords={newlyMissing}
                   variant="removed"
@@ -159,13 +163,13 @@ export default function ScoreDiff({ current, previous, previousLabel }) {
             <div className="diff-sections">
               {sectionsDiff.added.length > 0 && (
                 <div className="diff-section-line diff-section-line--added">
-                  <span>➕ Added sections:</span>{' '}
+                  <span><Plus size={13} aria-hidden="true" /> Added sections:</span>{' '}
                   <strong>{sectionsDiff.added.join(', ')}</strong>
                 </div>
               )}
               {sectionsDiff.removed.length > 0 && (
                 <div className="diff-section-line diff-section-line--removed">
-                  <span>➖ Removed sections:</span>{' '}
+                  <span><Minus size={13} aria-hidden="true" /> Removed sections:</span>{' '}
                   <strong>{sectionsDiff.removed.join(', ')}</strong>
                 </div>
               )}

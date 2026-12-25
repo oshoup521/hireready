@@ -41,9 +41,9 @@
   background: color-mix(in srgb, var(--accent) 8%, transparent);
 }
 
-.atv-expand-icon { font-size: 1rem; }
+.atv-expand-icon { display: inline-flex; color: var(--text-secondary); }
 .atv-expand-label { letter-spacing: 0.06em; text-transform: uppercase; }
-.atv-expand-arrow { font-size: 0.6rem; opacity: 0.6; }
+.atv-expand-arrow { display: inline-flex; opacity: 0.6; }
 
 /* ── Header bar ── */
 .atv-header {
@@ -99,9 +99,9 @@
 .atv-tab:hover { color: var(--text-primary); }
 
 .atv-tab--active {
-  color: var(--accent-light);
+  color: var(--text-primary);
   border-bottom-color: var(--accent);
-  font-weight: 600;
+  font-weight: 500;
 }
 
 /* Collapse / hide button */
@@ -111,10 +111,13 @@
   padding: 0.35rem 0.75rem;
   background: transparent;
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   color: var(--text-secondary);
-  font-size: 0.7rem;
-  font-weight: 600;
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
   cursor: pointer;
   flex-shrink: 0;
   margin-right: 0.6rem;
@@ -222,7 +225,8 @@
 .atv-quant-badge {
   position: absolute;
   left: 0.25rem;
-  font-size: 0.65rem;
+  display: inline-flex;
+  color: var(--success);
   top: 50%;
   transform: translateY(-50%);
 }
@@ -245,7 +249,8 @@
   background: transparent;
   border: none;
   cursor: pointer;
-  font-size: 0.7rem;
+  display: inline-flex;
+  color: var(--accent-light);
   padding: 0 0.1rem;
   opacity: 0;
   transition: opacity 0.15s;

@@ -1,8 +1,8 @@
 /* ── DetailPanel ── */
 .detail-panel {
-  margin-top: 0.35rem;
-  margin-bottom: 0.75rem;
-  border-radius: 8px;
+  margin-top: var(--space-1);
+  margin-bottom: var(--space-3);
+  border-radius: var(--radius-md);
   overflow: hidden;
   border: 1px solid var(--border);
 }
@@ -12,28 +12,50 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.5rem 0.85rem;
-  background: color-mix(in srgb, var(--dp-color, var(--accent)) 6%, var(--bg-secondary));
+  padding: var(--space-2) var(--space-3);
+  background: var(--bg-secondary);
   border: none;
+  color: inherit;
+  transition: background-color var(--dur-fast) var(--ease-out);
   cursor: pointer;
   text-align: left;
   gap: 0.5rem;
 }
 
 .detail-panel-toggle:hover {
-  background: color-mix(in srgb, var(--dp-color, var(--accent)) 12%, var(--bg-secondary));
+  background: color-mix(in srgb, var(--dp-color, var(--accent)) 7%, var(--bg-secondary));
 }
 
 .detail-panel-title {
-  font-size: 0.78rem;
-  font-weight: 600;
+  font-size: var(--fs-sm);
+  font-weight: 500;
   color: var(--dp-color, var(--text-secondary));
 }
 
 .detail-panel-chevron {
-  font-size: 0.6rem;
-  color: var(--text-secondary);
+  color: var(--text-tertiary);
   flex-shrink: 0;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.detail-panel-chevron--open {
+  transform: rotate(180deg);
+}
+
+/* Smooth height animation without measuring: animate grid rows 0fr → 1fr */
+.detail-panel-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--dur-slow) var(--ease-out);
+}
+
+.detail-panel-collapse--open {
+  grid-template-rows: 1fr;
+}
+
+.detail-panel-collapse-inner {
+  min-height: 0;
+  overflow: hidden;
 }
 
 .detail-panel-body {
@@ -47,24 +69,35 @@
 
 /* Issue items (formatting, grammar) */
 .detail-issue {
-  font-size: 0.8rem;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  font-size: var(--fs-sm);
   color: var(--text-primary);
   line-height: 1.5;
-  padding: 0.4rem 0.5rem;
-  background: color-mix(in srgb, var(--warning) 6%, transparent);
-  border-left: 3px solid var(--warning);
-  border-radius: 0 4px 4px 0;
+  padding: var(--space-2) var(--space-3);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.detail-issue .lucide {
+  margin-top: 3px;
+  color: var(--warning);
 }
 
 /* Quantified achievement lines */
 .detail-quote {
-  font-size: 0.78rem;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-sm);
   color: var(--text-primary);
   line-height: 1.5;
-  padding: 0.4rem 0.5rem;
-  background: color-mix(in srgb, var(--success) 6%, transparent);
-  border-left: 3px solid var(--success);
-  border-radius: 0 4px 4px 0;
+  padding: var(--space-2) var(--space-3);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -118,4 +151,20 @@
 
 .title-hint strong {
   color: var(--text-primary);
+}
+
+.detail-quote .lucide {
+  color: var(--success);
+}
+
+.detail-quote span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .detail-panel-collapse,
+  .detail-panel-chevron { transition: none; }
 }

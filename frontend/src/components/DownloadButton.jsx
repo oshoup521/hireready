@@ -1,3 +1,4 @@
+import { Download } from 'lucide-react'
 import './DownloadButton.css'
 
 /**
@@ -15,8 +16,8 @@ export default function DownloadButton() {
         onClick={() => window.print()}
         type="button"
       >
-        <span>📥</span>
-        Download Report as PDF
+        <Download size={16} aria-hidden="true" />
+        Download report as PDF
       </button>
     </div>
   )

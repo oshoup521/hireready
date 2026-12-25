@@ -3,50 +3,56 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 1rem 0 0.5rem;
+  padding: var(--space-2) 0 var(--space-1);
 }
 
 .score-ring-svg {
-  width: 160px;
-  height: 160px;
+  width: 168px;
+  height: 168px;
+  overflow: visible;
 }
 
-/* Animate the progress arc drawing in */
+/* The arc is driven by the counting number in JS, so no CSS transition;
+   a soft glow in the arc's own colour lifts it off the card */
 .ring-progress {
-  transition: stroke-dashoffset 0.9s cubic-bezier(0.33, 1, 0.68, 1);
+  transition: stroke var(--dur-slow) var(--ease-out);
+}
+
+.ring-track {
+  stroke-opacity: 1;
 }
 
 .ring-score-text {
   font-family: 'Inter', sans-serif;
-  font-size: 2.4rem;
-  font-weight: 800;
-  letter-spacing: -0.03em;
+  font-size: 2.6rem;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
 }
 
 .ring-denom-text {
   font-family: 'Inter', sans-serif;
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   font-weight: 500;
 }
 
 .ring-label {
-  margin-top: 0.75rem;
-  font-size: 0.9rem;
-  font-weight: 600;
+  margin-top: var(--space-3);
+  font-size: var(--fs-sm);
+  font-weight: 500;
   color: var(--text-secondary);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
 }
 
 .ring-sublabel {
-  margin-top: 0.2rem;
-  font-size: 1rem;
-  font-weight: 700;
+  margin-top: 2px;
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  letter-spacing: -0.02em;
 }
 
 /* Compact variant for compare cards */
 .score-ring-wrapper--compact {
-  padding: 0.25rem 0;
+  padding: var(--space-1) 0;
 }
 
 .score-ring-wrapper--compact .score-ring-svg {
@@ -60,7 +66,7 @@
 
 @media (max-width: 480px) {
   .score-ring-svg {
-    width: 130px;
-    height: 130px;
+    width: 136px;
+    height: 136px;
   }
 }
