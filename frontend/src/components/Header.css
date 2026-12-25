@@ -36,7 +36,7 @@
   box-shadow:
     inset 0 1px 0 var(--nav-glass-highlight),
     0 1px 0 var(--nav-glass-border),
-    0 8px 24px -12px rgba(0, 0, 0, 0.25);
+    0 8px 24px -16px rgba(0, 0, 0, 0.2);
   /* Push content below the iPhone status bar (time / signal area) */
   padding-top: env(safe-area-inset-top);
   transition:
@@ -72,7 +72,7 @@
 .header-inner {
   max-width: 1400px;   /* wide enough for both normal and wide (split) layouts */
   margin: 0 auto;
-  padding: 1.1rem 1.5rem;
+  padding: 0.8rem 1.5rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -103,98 +103,122 @@
 .header-logo-btn:hover { opacity: 0.85; }
 .header-logo-btn:active { transform: scale(0.98); }
 .header-logo-btn:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
+  box-shadow: var(--ring);
 }
 
 .header-icon {
-  width: 32px;
-  height: 32px;
+  width: 26px;
+  height: 26px;
   object-fit: contain;
 }
 
 .header-logo {
-  font-size: 1.5rem;
-  font-weight: 800;
-  color: var(--accent);
+  font-size: var(--fs-md);
+  font-weight: 600;
+  color: var(--text-primary);
   letter-spacing: -0.02em;
-}
-
-.header-tagline {
-  color: var(--text-secondary);
-  font-size: 0.85rem;
-  flex: 1;
-  text-align: center;
 }
 
 /* Right-side action group */
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: var(--space-2);
   flex-shrink: 0;
 }
 
-/* Compare mode toggle button */
-.compare-toggle {
+/* Shared look for the two quiet header buttons */
+.compare-toggle,
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  height: 32px;
   background: transparent;
   border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 0.4rem 0.75rem;
-  font-size: 0.78rem;
-  font-weight: 600;
+  border-radius: var(--radius-md);
   color: var(--text-secondary);
   cursor: pointer;
-  transition: background 0.2s ease, color 0.15s, border-color 0.15s;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
   white-space: nowrap;
 }
 
-.compare-toggle:hover {
-  color: var(--accent-light);
-  border-color: var(--accent);
+.compare-toggle:hover,
+.theme-toggle:hover {
+  color: var(--text-primary);
+  background: var(--bg-secondary);
+  border-color: var(--border-strong);
+}
+
+.compare-toggle:active,
+.theme-toggle:active {
+  transform: scale(0.97);
+}
+
+.compare-toggle {
+  padding: 0 0.7rem;
+  font-size: var(--fs-sm);
+  font-weight: 500;
 }
 
 .compare-toggle--active {
-  background: color-mix(in srgb, var(--accent) 15%, transparent);
-  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
   color: var(--accent-light);
 }
 
 .theme-toggle {
-  background: transparent;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 0.4rem 0.6rem;
-  font-size: 1.1rem;
-  cursor: pointer;
-  transition: background 0.2s ease;
+  position: relative;
+  width: 32px;
+  padding: 0;
+  overflow: hidden;
   flex-shrink: 0;
-  line-height: 1;
 }
 
-.theme-toggle:hover {
-  background: color-mix(in srgb, var(--accent) 10%, transparent);
+/* Sun and moon are stacked; the inactive one rotates and fades away */
+.theme-icon {
+  position: absolute;
+  transition:
+    transform var(--dur-slow) var(--ease-out),
+    opacity var(--dur-base) var(--ease-out);
+}
+
+.theme-toggle--dark .theme-icon--moon,
+.theme-toggle--light .theme-icon--sun {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.6);
+}
+
+.theme-toggle--dark .theme-icon--sun,
+.theme-toggle--light .theme-icon--moon {
+  opacity: 1;
+  transform: rotate(0) scale(1);
 }
 
 /* Mobile: tighten inner padding */
 @media (max-width: 768px) {
   .header-inner {
-    padding: 0.85rem 1rem;
-  }
-
-  .header-logo {
-    font-size: 1.25rem;
+    padding: 0.75rem 1rem;
   }
 }
 
-/* Hide tagline on small phones; abbreviate compare button text */
+/* Small phones: icon-only compare button */
 @media (max-width: 480px) {
-  .header-tagline {
+  .compare-toggle span {
     display: none;
   }
 
   .compare-toggle {
-    font-size: 0.72rem;
-    padding: 0.4rem 0.55rem;
+    width: 32px;
+    padding: 0;
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-icon { transition: none; }
 }

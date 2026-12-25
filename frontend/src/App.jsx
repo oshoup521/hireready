@@ -8,6 +8,8 @@ import CompareMode from './components/CompareMode.jsx'
 import CoachChat from './components/CoachChat.jsx'
 import CoverLetterGenerator from './components/CoverLetterGenerator.jsx'
 import BackendGate from './components/BackendGate.jsx'
+import Hero from './components/Hero.jsx'
+import AnalyzingState from './components/AnalyzingState.jsx'
 
 // In production VITE_API_URL is the full Render URL.
 // Locally it's empty — Vite's proxy forwards /analyze and /health to :8000.
@@ -18,6 +20,8 @@ export default function App() {
   const [report, setReport] = useState(null)
   const [resumeFile, setResumeFile] = useState(null)
   const [isLoading, setIsLoading] = useState(false)
+  // Whether the running analysis includes a JD (changes the step labels)
+  const [loadingHasJd, setLoadingHasJd] = useState(true)
   const [error, setError] = useState(null)
   const [theme, setTheme] = useState('dark')
   // True while BackendGate is waiting for the Render backend to wake up
@@ -73,6 +77,7 @@ export default function App() {
   // jdPayload is null (ATS-only) | { file: File } | { text: string }
   async function analyzeResume(resumeFile, jdPayload = null, coverLetterFile = null, atsPreset = null) {
     setIsLoading(true)
+    setLoadingHasJd(!!(jdPayload?.file || jdPayload?.text))
     setError(null)
     setReport(null)
     setResumeFile(resumeFile)
@@ -141,6 +146,9 @@ export default function App() {
         <CompareMode apiUrl={API_URL} onBack={() => setCompareMode(false)} />
       )}
 
+      {/* Headline — only before the first report, outside compare mode */}
+      {!compareMode && !report && <Hero />}
+
       <div className={`upload-centering-wrapper${report ? ' upload-centering-wrapper--has-report' : ''}${compareMode ? ' upload-centering-wrapper--hidden' : ''}`}>
         <UploadSection
           key={uploadKey}
@@ -151,6 +159,9 @@ export default function App() {
           error={error}
         />
       </div>
+
+      {/* Step list + report skeleton while /analyze is running */}
+      {!compareMode && isLoading && <AnalyzingState hasJd={loadingHasJd} />}
 
       {/* Score history — shown when there are saved runs */}
       {!compareMode && history.length > 0 && (

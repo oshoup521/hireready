@@ -1,7 +1,9 @@
+import { Columns2, Moon, Sun, X } from 'lucide-react'
 import './Header.css'
 
 /**
- * Header — App name, tagline, theme toggle, and compare mode button.
+ * Header — App name, compare mode button and theme toggle.
+ * (The tagline now lives in the Hero headline on the home screen.)
  * Props:
  *   theme            {string}   "dark" | "light"
  *   onToggleTheme    {function} called when the theme button is clicked
@@ -25,9 +27,6 @@ export default function Header({ theme, onToggleTheme, compareMode, onToggleComp
           <span className="header-logo">HireReady</span>
         </button>
 
-        {/* Tagline — hidden on small screens via CSS */}
-        <div className="header-tagline">Know your chances before they do</div>
-
         <div className="header-actions">
           {/* Compare mode toggle */}
           <button
@@ -36,17 +35,21 @@ export default function Header({ theme, onToggleTheme, compareMode, onToggleComp
             title={compareMode ? 'Back to single mode' : 'Compare resume against multiple JDs'}
             type="button"
           >
-            ⚖ Compare
+            {compareMode ? <X size={15} aria-hidden="true" /> : <Columns2 size={15} aria-hidden="true" />}
+            <span>{compareMode ? 'Exit compare' : 'Compare'}</span>
           </button>
 
           {/* Theme toggle button */}
           <button
-            className="theme-toggle"
+            className={`theme-toggle theme-toggle--${theme}`}
+            type="button"
             onClick={onToggleTheme}
             aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
             title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
           >
-            {theme === 'dark' ? '☀️' : '🌙'}
+            {/* Both icons are rendered; CSS cross-fades + rotates between them */}
+            <Sun size={16} className="theme-icon theme-icon--sun" aria-hidden="true" />
+            <Moon size={16} className="theme-icon theme-icon--moon" aria-hidden="true" />
           </button>
         </div>
       </div>

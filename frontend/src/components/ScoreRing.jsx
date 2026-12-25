@@ -17,7 +17,9 @@ export default function ScoreRing({ score, compact = false }) {
     const start = performance.now()
 
     function tick(now) {
-      const elapsed = now - start
+      // rAF can hand us a timestamp slightly before `start`; clamp so the
+      // first frame never computes a negative (e.g. "-1641") score
+      const elapsed = Math.max(0, now - start)
       const progress = Math.min(elapsed / duration, 1)
       // Ease-out cubic
       const eased = 1 - Math.pow(1 - progress, 3)

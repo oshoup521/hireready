@@ -1,3 +1,7 @@
+import {
+  AlertCircle, ArrowRight, Briefcase, CheckCircle2, ClipboardPaste,
+  FileText, Mail, RotateCcw, Upload, X,
+} from 'lucide-react'
 import { useState, useRef } from 'react'
 import './UploadSection.css'
 
@@ -103,9 +107,9 @@ export default function UploadSection({ onAnalyze, onReset, hasReport, isLoading
       {/* Re-analyze strip — only visible after a report has been generated */}
       {hasReport && (
         <div className="reanalyze-bar">
-          <span className="reanalyze-msg">✅ Analysis complete</span>
+          <span className="reanalyze-msg"><CheckCircle2 size={16} aria-hidden="true" /> Analysis complete</span>
           <button className="btn-reanalyze" onClick={onReset} type="button">
-            ↺ New Analysis
+            <RotateCcw size={14} aria-hidden="true" /> New analysis
           </button>
         </div>
       )}
@@ -159,7 +163,7 @@ export default function UploadSection({ onAnalyze, onReset, hasReport, isLoading
             file={resumeFile}
             isDragOver={resumeDragOver}
             label="Resume (PDF or DOCX)"
-            icon="📄"
+            icon={<FileText size={18} />}
             ariaLabel="Upload resume PDF or DOCX"
             onChange={handleFileChange(setResumeFile)}
             onDrop={handleDrop(setResumeFile, setResumeDragOver)}
@@ -174,7 +178,7 @@ export default function UploadSection({ onAnalyze, onReset, hasReport, isLoading
           <MobileDropCard
             file={resumeFile}
             isDragOver={resumeDragOver}
-            icon="📄"
+            icon={<FileText size={22} />}
             title="Drop your resume here"
             subtitle="PDF or DOCX"
             onDrop={handleDrop(setResumeFile, setResumeDragOver)}
@@ -215,7 +219,7 @@ export default function UploadSection({ onAnalyze, onReset, hasReport, isLoading
                 file={jdFile}
                 isDragOver={jdDragOver}
                 label="Job Description (PDF or DOCX)"
-                icon="📋"
+                icon={<Briefcase size={18} />}
                 ariaLabel="Upload job description PDF or DOCX"
                 onChange={handleFileChange(setJdFile)}
                 onDrop={handleDrop(setJdFile, setJdDragOver)}
@@ -260,7 +264,7 @@ export default function UploadSection({ onAnalyze, onReset, hasReport, isLoading
             <MobileDropCard
               file={jdSource === 'file' ? jdFile : null}
               isDragOver={jdDragOver}
-              icon="📋"
+              icon={<Briefcase size={22} />}
               title={jdSource === 'file' ? 'Drop your JD here' : 'Paste the job description'}
               subtitle={jdSource === 'file' ? 'PDF or DOCX' : 'from LinkedIn, Greenhouse, careers page'}
               onDrop={handleDrop(setJdFile, setJdDragOver)}
@@ -286,14 +290,14 @@ export default function UploadSection({ onAnalyze, onReset, hasReport, isLoading
                     setJdSource('file')
                   }}
                 >
-                  📋 Upload file
+                  <Upload size={16} aria-hidden="true" /> Upload file
                 </button>
                 <button
                   className={`mobile-drop-btn ${jdSource === 'text' ? 'mobile-drop-btn--primary' : 'mobile-drop-btn--secondary'}`}
                   type="button"
                   onClick={() => setJdSource('text')}
                 >
-                  ✏️ Paste text
+                  <ClipboardPaste size={16} aria-hidden="true" /> Paste text
                 </button>
               </div>
             </MobileDropCard>
@@ -339,7 +343,10 @@ export default function UploadSection({ onAnalyze, onReset, hasReport, isLoading
           {isLoading ? (
             <><span className="spinner" /> Analyzing…</>
           ) : (
-            mode === 'ats_only' ? 'Check Score →' : 'Analyze →'
+            <>
+              {mode === 'ats_only' ? 'Check score' : 'Analyze resume'}
+              <ArrowRight size={16} className="btn-arrow" aria-hidden="true" />
+            </>
           )}
         </button>
       </div>
@@ -372,7 +379,7 @@ export default function UploadSection({ onAnalyze, onReset, hasReport, isLoading
               type="button"
               onClick={() => setShowCoverLetter((s) => !s)}
             >
-              📝 Cover Letter
+              <Mail size={14} aria-hidden="true" /> Cover letter
             </button>
           </div>
         )}
@@ -396,7 +403,7 @@ export default function UploadSection({ onAnalyze, onReset, hasReport, isLoading
             file={coverLetterFile}
             isDragOver={clDragOver}
             label="Cover Letter (PDF or DOCX)"
-            icon="📝"
+            icon={<Mail size={18} />}
             ariaLabel="Upload cover letter PDF or DOCX"
             onChange={handleFileChange(setCoverLetterFile)}
             onDrop={handleDrop(setCoverLetterFile, setClDragOver)}
@@ -405,15 +412,15 @@ export default function UploadSection({ onAnalyze, onReset, hasReport, isLoading
             onClick={() => clInputRef.current?.click()}
           />
           {coverLetterFile && (
-            <button className="cl-clear-btn" type="button" onClick={handleClearCoverLetter} title="Remove cover letter">
-              ×
+            <button className="cl-clear-btn" type="button" onClick={handleClearCoverLetter} title="Remove cover letter" aria-label="Remove cover letter">
+              <X size={16} aria-hidden="true" />
             </button>
           )}
         </div>
       )}
 
       {error && (
-        <div className="error-message">⚠️ {error}</div>
+        <div className="error-message" role="alert"><AlertCircle size={16} aria-hidden="true" /> <span>{error}</span></div>
       )}
     </section>
   )
@@ -434,7 +441,7 @@ function MobileDropCard({
     >
       {file ? (
         <>
-          <span className="mobile-drop-check">✅</span>
+          <span className="mobile-drop-check"><CheckCircle2 size={26} aria-hidden="true" /></span>
           <span className="mobile-drop-filename" title={file.name}>{file.name}</span>
           {onClear && (
             <button className="mobile-drop-clear" type="button" onClick={onClear}>
@@ -444,7 +451,7 @@ function MobileDropCard({
         </>
       ) : (
         <>
-          <span className="mobile-drop-icon">{icon}</span>
+          <span className="mobile-drop-icon" aria-hidden="true">{icon}</span>
           <span className="mobile-drop-title">{title}</span>
           <span className="mobile-drop-subtitle">{subtitle}</span>
           {children}
@@ -471,7 +478,7 @@ function JdSourceTabs({ jdSource, setJdSource, variant }) {
         className={`jd-source-tab ${jdSource === 'file' ? 'jd-source-tab--active' : ''}`}
         onClick={() => setJdSource('file')}
       >
-        📋 Upload PDF
+        <Upload size={13} aria-hidden="true" /> Upload
       </button>
       <button
         type="button"
@@ -480,7 +487,7 @@ function JdSourceTabs({ jdSource, setJdSource, variant }) {
         className={`jd-source-tab ${jdSource === 'text' ? 'jd-source-tab--active' : ''}`}
         onClick={() => setJdSource('text')}
       >
-        ✏️ Paste Text
+        <ClipboardPaste size={13} aria-hidden="true" /> Paste
       </button>
     </div>
   )
@@ -510,12 +517,12 @@ function DropZone({ inputRef, file, isDragOver, label, icon, ariaLabel,
       />
       {file ? (
         <>
-          <span className="dz-icon dz-icon--ok">✅</span>
+          <span className="dz-icon dz-icon--ok" aria-hidden="true"><CheckCircle2 size={18} /></span>
           <span className="dz-filename" title={file.name}>{file.name}</span>
         </>
       ) : (
         <>
-          <span className="dz-icon">{icon}</span>
+          <span className="dz-icon" aria-hidden="true">{icon}</span>
           <span className="dz-label">{label}</span>
           <span className="dz-hint dz-hint--desktop">click or drag & drop</span>
           <span className="dz-hint dz-hint--mobile">Tap to upload</span>

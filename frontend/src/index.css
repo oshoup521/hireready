@@ -2,53 +2,106 @@
    index.css — Global styles & CSS variable themes for HireReady
    ========================================================= */
 
+/* ----- Design tokens shared by both themes -----
+   Linear-inspired: one quiet neutral scale, one indigo accent, hairline
+   borders, soft layered shadows and short, snappy motion. */
+:root {
+  /* Type scale — use these instead of ad-hoc rem values */
+  --fs-xs: 0.75rem;    /* 12px — meta, badges */
+  --fs-sm: 0.8125rem;  /* 13px — secondary text, controls */
+  --fs-base: 0.875rem; /* 14px — body */
+  --fs-md: 1rem;       /* 16px — emphasis, card titles */
+  --fs-lg: 1.25rem;    /* 20px — section headings */
+  --fs-xl: 2rem;       /* 32px — hero */
+  --fs-2xl: 2.75rem;   /* 44px — hero on wide screens */
+
+  /* Spacing (4px grid) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+
+  /* Radius */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 999px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --dur-slow: 400ms;
+}
+
 /* ----- Dark Theme (default) ----- */
 body.dark {
-  --bg-primary: #0d0d0d;
-  --bg-secondary: #1a1a1a;
-  --bg-card: #1e1e1e;
-  --border: #2e2e2e;
-  --text-primary: #f0f0f0;
-  --text-secondary: #888888;
-  --accent: #6c63ff;
-  --accent-light: #8b85ff;
-  --success: #4caf7d;
-  --warning: #f0a500;
-  --danger: #e05c5c;
-  --badge-matched: #1b3a2e;
-  --badge-missing: #3a1b1b;
-  --badge-extra: #1b2a3a;
-  /* Apple-style liquid glass — thin tint, bright top edge, hairline base.
-     The tint is cool-leaning (slight blue) because Apple's dark-mode
-     materials pick up a touch of blue from their vibrancy layer. */
-  --nav-glass-bg: rgba(22, 22, 28, 0.55);
-  --nav-glass-border: rgba(255, 255, 255, 0.08);
-  --nav-glass-highlight: rgba(255, 255, 255, 0.14);
-  --nav-glass-shine: rgba(255, 255, 255, 0.04);
+  --bg-primary: #08090a;
+  --bg-secondary: #0f1011;
+  --bg-card: #121314;
+  --bg-elevated: #191a1c;
+  --border: #23252a;
+  --border-strong: #32343a;
+  --text-primary: #f7f8f8;
+  --text-secondary: #8a8f98;
+  --text-tertiary: #62666d;
+  --accent: #5e6ad2;
+  --accent-light: #7c85e3;
+  --accent-contrast: #ffffff;
+  --success: #4cb782;
+  --warning: #e2a336;
+  --danger: #eb5757;
+  --badge-matched: #12291f;
+  --badge-missing: #2e1517;
+  --badge-extra: #141d33;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.35), 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.5), 0 2px 6px rgba(0, 0, 0, 0.4);
+  --ring: 0 0 0 1px var(--accent), 0 0 0 4px rgba(94, 106, 210, 0.28);
+  --hero-glow: rgba(94, 106, 210, 0.18);
+  /* Glass navbar */
+  --nav-glass-bg: rgba(8, 9, 10, 0.72);
+  --nav-glass-border: rgba(255, 255, 255, 0.07);
+  --nav-glass-highlight: rgba(255, 255, 255, 0.04);
+  --nav-glass-shine: rgba(255, 255, 255, 0.02);
 }
 
 /* ----- Light Theme ----- */
 body.light {
-  --bg-primary: #f5f5f5;
-  --bg-secondary: #ffffff;
+  --bg-primary: #fbfbfc;
+  --bg-secondary: #f4f5f7;
   --bg-card: #ffffff;
-  --border: #e0e0e0;
-  --text-primary: #1a1a1a;
-  --text-secondary: #666666;
-  --accent: #6c63ff;
-  --accent-light: #8b85ff;
-  --success: #2e7d52;
-  --warning: #b57a00;
-  --danger: #c0392b;
-  --badge-matched: #d4f5e4;
-  --badge-missing: #fde8e8;
-  --badge-extra: #e8effe;
-  /* Apple-style liquid glass — in light mode Apple bars lean almost white
-     with just a hint of the wallpaper showing through. */
-  --nav-glass-bg: rgba(252, 252, 253, 0.62);
-  --nav-glass-border: rgba(0, 0, 0, 0.08);
-  --nav-glass-highlight: rgba(255, 255, 255, 0.85);
-  --nav-glass-shine: rgba(255, 255, 255, 0.35);
+  --bg-elevated: #ffffff;
+  --border: #e6e7eb;
+  --border-strong: #d4d6dc;
+  --text-primary: #1b1c1f;
+  --text-secondary: #6b6f76;
+  --text-tertiary: #9a9ea6;
+  --accent: #5e6ad2;
+  --accent-light: #7c85e3;
+  --accent-contrast: #ffffff;
+  --success: #2f8f5f;
+  --warning: #b7791f;
+  --danger: #d1453b;
+  --badge-matched: #e3f5ea;
+  --badge-missing: #fdeceb;
+  --badge-extra: #e9edfd;
+  --shadow-sm: 0 1px 2px rgba(16, 18, 24, 0.06);
+  --shadow-md: 0 4px 12px rgba(16, 18, 24, 0.06), 0 1px 2px rgba(16, 18, 24, 0.05);
+  --shadow-lg: 0 16px 48px rgba(16, 18, 24, 0.12), 0 2px 6px rgba(16, 18, 24, 0.06);
+  --ring: 0 0 0 1px var(--accent), 0 0 0 4px rgba(94, 106, 210, 0.2);
+  --hero-glow: rgba(94, 106, 210, 0.12);
+  /* Glass navbar */
+  --nav-glass-bg: rgba(251, 251, 252, 0.75);
+  --nav-glass-border: rgba(0, 0, 0, 0.07);
+  --nav-glass-highlight: rgba(255, 255, 255, 0.7);
+  --nav-glass-shine: rgba(255, 255, 255, 0.3);
 }
 
 /* ----- CSS Reset & Base ----- */
@@ -66,11 +119,16 @@ html {
 }
 
 /* html carries the bg colour so iOS overscroll bounce area never shows black */
-html { background-color: #0d0d0d; }         /* dark default */
-html:has(body.light) { background-color: #f5f5f5; }
+html { background-color: #08090a; }         /* dark default */
+html:has(body.light) { background-color: #fbfbfc; }
 
 body {
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: var(--fs-base);
+  font-feature-settings: 'cv11', 'ss01', 'ss03';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
   background-color: var(--bg-primary);
   color: var(--text-primary);
   line-height: 1.6;
@@ -82,7 +140,29 @@ body {
   min-height: 100dvh;
   /* Extend content above the home indicator so nothing is hidden */
   padding-bottom: env(safe-area-inset-bottom);
-  transition: background-color 0.25s ease, color 0.25s ease;
+  transition: background-color var(--dur-slow) var(--ease-out), color var(--dur-slow) var(--ease-out);
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+/* One consistent keyboard focus ring everywhere */
+:focus-visible {
+  outline: none;
+  box-shadow: var(--ring);
+  border-radius: var(--radius-sm);
+}
+
+h1, h2, h3, h4 {
+  letter-spacing: -0.015em;
+  font-weight: 600;
+}
+
+/* Lucide icons inherit colour and sit on the text baseline nicely */
+.lucide {
+  flex-shrink: 0;
+  stroke-width: 1.75;
 }
 
 @media (max-width: 640px) {
@@ -145,19 +225,21 @@ body {
 .card {
   background: var(--bg-card);
   border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 1.75rem;
-  margin-bottom: 1.5rem;
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  margin-bottom: var(--space-6);
+  box-shadow: var(--shadow-sm);
+  transition: background-color var(--dur-slow) var(--ease-out), border-color var(--dur-slow) var(--ease-out);
 }
 
 /* ----- Section titles ----- */
 .section-title {
-  font-size: 1rem;
+  font-size: var(--fs-xs);
   font-weight: 600;
   color: var(--text-secondary);
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  margin-bottom: 1rem;
+  margin-bottom: var(--space-4);
 }
 
 /* ----- Buttons ----- */
@@ -169,38 +251,65 @@ button {
 }
 
 .btn-primary {
+  position: relative;
   background: var(--accent);
-  color: #ffffff;
-  font-size: 0.95rem;
+  color: var(--accent-contrast);
+  font-size: var(--fs-base);
   font-weight: 600;
-  padding: 0.75rem 2rem;
-  border-radius: 8px;
-  transition: opacity 0.2s ease, transform 0.1s ease;
+  letter-spacing: -0.005em;
+  padding: 0.7rem 1.75rem;
+  border-radius: var(--radius-md);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 1px 2px rgba(0, 0, 0, 0.25),
+    0 0 0 1px color-mix(in srgb, var(--accent) 80%, black);
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out),
+    opacity var(--dur-base) var(--ease-out);
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  justify-content: center;
+  gap: var(--space-2);
 }
 
 .btn-primary:hover:not(:disabled) {
-  opacity: 0.88;
-  transform: translateY(-1px);
+  background: var(--accent-light);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 6px 20px -6px color-mix(in srgb, var(--accent) 70%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--accent) 80%, black);
 }
 
 .btn-primary:active:not(:disabled) {
-  transform: translateY(0);
+  transform: scale(0.98);
+}
+
+.btn-primary:focus-visible {
+  box-shadow: var(--ring);
 }
 
 .btn-primary:disabled {
-  opacity: 0.4;
+  opacity: 0.45;
   cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Arrow nudges right on hover — small cue that the button moves you forward */
+.btn-primary .btn-arrow {
+  transition: transform var(--dur-base) var(--ease-out);
+}
+.btn-primary:hover:not(:disabled) .btn-arrow {
+  transform: translateX(2px);
 }
 
 /* ----- Spinner ----- */
 .spinner {
   width: 18px;
   height: 18px;
-  border: 2px solid rgba(255, 255, 255, 0.3);
-  border-top-color: #ffffff;
+  border: 2px solid color-mix(in srgb, currentColor 30%, transparent);
+  border-top-color: currentColor;
   border-radius: 50%;
   animation: spin 0.7s linear infinite;
   display: inline-block;
@@ -215,10 +324,14 @@ button {
   background: color-mix(in srgb, var(--danger) 12%, transparent);
   border: 1px solid color-mix(in srgb, var(--danger) 35%, transparent);
   color: var(--danger);
-  border-radius: 8px;
-  padding: 0.75rem 1rem;
-  font-size: 0.875rem;
-  margin-top: 1rem;
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--fs-sm);
+  margin-top: var(--space-4);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  animation: fadeInUp var(--dur-base) var(--ease-out);
 }
 
 /* ----- Upload centering wrapper ----- */
@@ -228,8 +341,8 @@ button {
   directly below the upload section without extra gap.
 */
 .upload-centering-wrapper {
-  padding-top: 2rem;
-  transition: padding-top 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+  padding-top: var(--space-2);
+  transition: padding-top 0.55s var(--ease-in-out);
 }
 
 .upload-centering-wrapper--has-report {
@@ -243,12 +356,12 @@ button {
 
 /* ----- Animations ----- */
 @keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(16px); }
+  from { opacity: 0; transform: translateY(8px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 
 .fade-in-up {
-  animation: fadeInUp 0.4s ease forwards;
+  animation: fadeInUp 0.5s var(--ease-out) forwards;
   /* small delay so the upload section finishes sliding up first */
   animation-delay: 0.3s;
   opacity: 0;            /* start hidden until animation runs */
