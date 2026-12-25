@@ -1,4 +1,5 @@
 import { useState, useRef } from 'react'
+import { AlertCircle, ArrowLeft, ArrowRight, Briefcase, CircleCheck, FileText, RotateCcw, Trophy } from 'lucide-react'
 import ScoreRing from './ScoreRing.jsx'
 import ProgressBar from './ProgressBar.jsx'
 import './CompareMode.css'
@@ -94,7 +95,7 @@ export default function CompareMode({ apiUrl, onBack }) {
           </p>
         </div>
         <button className="compare-back-btn" onClick={onBack} type="button">
-          ← Single Mode
+          <ArrowLeft size={14} aria-hidden="true" /> Single mode
         </button>
       </div>
 
@@ -117,7 +118,7 @@ export default function CompareMode({ apiUrl, onBack }) {
                 style={{ display: 'none' }}
                 onChange={(e) => { const f = e.target.files?.[0]; if (isValid(f)) setResumeFile(f) }}
               />
-              {resumeFile ? <><span>✅</span> <span className="compare-fname">{resumeFile.name}</span></> : <span>📄 Click to upload resume</span>}
+              {resumeFile ? <><CircleCheck size={16} className="compare-ok" aria-hidden="true" /> <span className="compare-fname">{resumeFile.name}</span></> : <span className="compare-empty"><FileText size={16} aria-hidden="true" /> Click to upload resume</span>}
             </div>
           </div>
 
@@ -142,8 +143,8 @@ export default function CompareMode({ apiUrl, onBack }) {
                     onChange={(e) => { const f = e.target.files?.[0]; if (isValid(f)) setJd(idx, f) }}
                   />
                   {jdFiles[idx]
-                    ? <><span>✅</span> <span className="compare-fname">{jdFiles[idx].name}</span></>
-                    : <span>📋 Click to upload JD {idx + 1}</span>}
+                    ? <><CircleCheck size={16} className="compare-ok" aria-hidden="true" /> <span className="compare-fname">{jdFiles[idx].name}</span></>
+                    : <span className="compare-empty"><Briefcase size={16} aria-hidden="true" /> Click to upload JD {idx + 1}</span>}
                 </div>
               </div>
             ))}
@@ -156,10 +157,10 @@ export default function CompareMode({ apiUrl, onBack }) {
           >
             {isLoading
               ? <><span className="spinner" /> Comparing…</>
-              : `Compare Against ${filledJds.length} JD${filledJds.length !== 1 ? 's' : ''} →`}
+              : <>Compare against {filledJds.length} JD{filledJds.length !== 1 ? 's' : ''} <ArrowRight size={16} className="btn-arrow" aria-hidden="true" /></>}
           </button>
 
-          {error && <div className="error-message">⚠️ {error}</div>}
+          {error && <div className="error-message" role="alert"><AlertCircle size={16} aria-hidden="true" /> <span>{error}</span></div>}
         </div>
       )}
 
@@ -169,7 +170,7 @@ export default function CompareMode({ apiUrl, onBack }) {
           {/* Best match callout */}
           {results.length > 1 && (
             <div className="compare-best-callout">
-              🏆 Best match: <strong>{results[bestIdx].jd_label}</strong> with a score of{' '}
+              <Trophy size={16} aria-hidden="true" /> Best match: <strong>{results[bestIdx].jd_label}</strong> with a score of{' '}
               <strong>{results[bestIdx].overall_score}/100</strong>
             </div>
           )}
@@ -183,10 +184,10 @@ export default function CompareMode({ apiUrl, onBack }) {
                 <div className="compare-card-jd-name" title={r.jd_label}>{r.jd_label}</div>
                 <ScoreRing score={r.overall_score} compact />
                 <div className="compare-bars">
-                  <ProgressBar label="Keywords"   score={r.keyword_match_score} color="var(--accent)" compact />
-                  <ProgressBar label="Skills"     score={r.skills_score}        color="var(--accent-light)" compact />
-                  <ProgressBar label="Experience" score={r.experience_score}    color="var(--success)" compact />
-                  <ProgressBar label="Education"  score={r.education_score}     color="var(--warning)" compact />
+                  <ProgressBar label="Keywords"   score={r.keyword_match_score} compact />
+                  <ProgressBar label="Skills"     score={r.skills_score}        compact />
+                  <ProgressBar label="Experience" score={r.experience_score}    compact />
+                  <ProgressBar label="Education"  score={r.education_score}     compact />
                 </div>
                 {r.missing_keywords?.length > 0 && (
                   <div className="compare-missing">
@@ -203,7 +204,7 @@ export default function CompareMode({ apiUrl, onBack }) {
           </div>
 
           <button className="btn-primary compare-reset-btn" onClick={reset} type="button">
-            ↺ New Comparison
+            <RotateCcw size={14} aria-hidden="true" /> New comparison
           </button>
         </div>
       )}

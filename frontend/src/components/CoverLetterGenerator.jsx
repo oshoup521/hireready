@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { AlertCircle, AlertTriangle, Check, ChevronDown, Copy, Download, Mail, Sparkles } from 'lucide-react'
 import './CoverLetterGenerator.css'
 
 /**
@@ -107,11 +108,11 @@ export default function CoverLetterGenerator({ report, apiUrl }) {
         type="button"
         aria-expanded={open}
       >
-        <span className="clg-toggle-icon">✉️</span>
+        <span className="clg-toggle-icon" aria-hidden="true"><Mail size={16} /></span>
         <span className="clg-toggle-text">
           {open ? 'Hide Cover Letter Generator' : 'Generate Tailored Cover Letter Draft'}
         </span>
-        <span className="clg-toggle-arrow">{open ? '▲' : '▼'}</span>
+        <ChevronDown size={16} className={`clg-toggle-arrow${open ? ' clg-toggle-arrow--open' : ''}`} aria-hidden="true" />
       </button>
 
       {open && (
@@ -161,11 +162,13 @@ export default function CoverLetterGenerator({ report, apiUrl }) {
             disabled={isLoading || !canGenerate}
             type="button"
           >
-            {isLoading ? '⏳ Generating…' : '✨ Generate Draft'}
+            {isLoading
+              ? <><span className="spinner" aria-hidden="true" /> Generating…</>
+              : <><Sparkles size={15} aria-hidden="true" /> Generate draft</>}
           </button>
 
           {/* Error */}
-          {error && <p className="clg-error">⚠️ {error}</p>}
+          {error && <p className="clg-error" role="alert"><AlertCircle size={15} aria-hidden="true" /> <span>{error}</span></p>}
 
           {/* Result */}
           {result && (
@@ -197,19 +200,22 @@ export default function CoverLetterGenerator({ report, apiUrl }) {
                   onClick={handleCopy}
                   type="button"
                 >
-                  {copied ? '✅ Copied!' : '⎘ Copy'}
+                  {copied
+                    ? <><Check size={14} aria-hidden="true" /> Copied</>
+                    : <><Copy size={14} aria-hidden="true" /> Copy</>}
                 </button>
                 <button
                   className="clg-action-btn clg-download-btn"
                   onClick={handleDownload}
                   type="button"
                 >
-                  📄 Download .txt
+                  <Download size={14} aria-hidden="true" /> Download .txt
                 </button>
               </div>
 
               <p className="clg-disclaimer">
-                ⚠️ Review and personalise before sending — this is a starting draft, not a final letter.
+                <AlertTriangle size={14} aria-hidden="true" />
+                Review and personalise before sending — this is a starting draft, not a final letter.
               </p>
             </div>
           )}

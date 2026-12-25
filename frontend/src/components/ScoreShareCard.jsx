@@ -1,4 +1,5 @@
 import { useRef } from 'react'
+import { Download, X } from 'lucide-react'
 import { createPortal } from 'react-dom'
 import './ScoreShareCard.css'
 
@@ -63,13 +64,13 @@ export default function ScoreShareCard({ report, onClose }) {
     ctx.globalAlpha = 0.08
     ctx.beginPath()
     ctx.arc(W - 30, -30, 220, 0, Math.PI * 2)
-    ctx.fillStyle = '#6c63ff'
+    ctx.fillStyle = '#5e6ad2'
     ctx.fill()
     ctx.restore()
 
     // Brand name
     ctx.font = 'bold 20px Inter, sans-serif'
-    ctx.fillStyle = '#6c63ff'
+    ctx.fillStyle = '#5e6ad2'
     ctx.fillText('HireReady', 40, 52)
 
     // Tagline
@@ -137,13 +138,13 @@ export default function ScoreShareCard({ report, onClose }) {
     ctx.textAlign = 'left'
     const bars = isResumeOnly
       ? [
-          { label: 'Skills',      score: skills_score,     color: '#8b85ff' },
+          { label: 'Skills',      score: skills_score,     color: '#7c85e3' },
           { label: 'Experience',  score: experience_score, color: '#4caf7d' },
           { label: 'Education',   score: education_score,  color: '#f0a500' },
         ]
       : [
-          { label: 'Keywords',    score: keyword_match_score, color: '#6c63ff' },
-          { label: 'Skills',      score: skills_score,        color: '#8b85ff' },
+          { label: 'Keywords',    score: keyword_match_score, color: '#5e6ad2' },
+          { label: 'Skills',      score: skills_score,        color: '#7c85e3' },
           { label: 'Experience',  score: experience_score,    color: '#4caf7d' },
           { label: 'Education',   score: education_score,     color: '#f0a500' },
         ]
@@ -229,7 +230,7 @@ export default function ScoreShareCard({ report, onClose }) {
       <div className="share-modal" onClick={(e) => e.stopPropagation()}>
         <div className="share-modal-header">
           <span className="share-modal-title">Share Your Score</span>
-          <button className="share-close-btn" onClick={onClose} type="button" aria-label="Close">×</button>
+          <button className="share-close-btn" onClick={onClose} type="button" aria-label="Close"><X size={18} aria-hidden="true" /></button>
         </div>
 
         {/* Visible preview (HTML replica — canvas is hidden for download) */}
@@ -264,13 +265,13 @@ export default function ScoreShareCard({ report, onClose }) {
           <div className="share-sub-scores">
             {(isResumeOnly
               ? [
-                  { label: 'Skills',     score: skills_score,     color: '#8b85ff' },
+                  { label: 'Skills',     score: skills_score,     color: '#7c85e3' },
                   { label: 'Experience', score: experience_score, color: '#4caf7d' },
                   { label: 'Education',  score: education_score,  color: '#f0a500' },
                 ]
               : [
-                  { label: 'Keywords',   score: keyword_match_score, color: '#6c63ff' },
-                  { label: 'Skills',     score: skills_score,        color: '#8b85ff' },
+                  { label: 'Keywords',   score: keyword_match_score, color: '#5e6ad2' },
+                  { label: 'Skills',     score: skills_score,        color: '#7c85e3' },
                   { label: 'Experience', score: experience_score,    color: '#4caf7d' },
                   { label: 'Education',  score: education_score,     color: '#f0a500' },
                 ]
@@ -304,7 +305,7 @@ export default function ScoreShareCard({ report, onClose }) {
             </button>
           )}
           <button className="btn-primary share-download-btn" onClick={handleDownload} type="button">
-            ⬇ Download PNG
+            <Download size={14} aria-hidden="true" /> Download PNG
           </button>
         </div>
         <p className="share-hint">Or take a screenshot of the card above to share!</p>

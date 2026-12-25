@@ -1,6 +1,10 @@
 import { useState, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import { LineChart, Line, Tooltip, ResponsiveContainer, YAxis } from 'recharts'
+import {
+  CalendarClock, ChevronDown, Crown, Download, History, PartyPopper, Plus,
+  Printer, Send, Trash2, Undo2, X,
+} from 'lucide-react'
 import './ScoreHistory.css'
 
 const STORAGE_KEY  = 'hireready-history'
@@ -10,10 +14,10 @@ const MAX_ENTRIES  = 10
 // Status cycle order — null means not tracking
 const STATUS_CYCLE = [null, 'applied', 'interview', 'offer', 'rejected']
 const STATUS_META  = {
-  applied:   { label: 'Applied',   emoji: '📤', color: 'var(--accent)'   },
-  interview: { label: 'Interview', emoji: '📅', color: 'var(--warning)'  },
-  offer:     { label: 'Offer 🎉',  emoji: '',   color: 'var(--success)'  },
-  rejected:  { label: 'Rejected',  emoji: '✗',  color: 'var(--danger)'   },
+  applied:   { label: 'Applied',   Icon: Send,          color: 'var(--accent-light)' },
+  interview: { label: 'Interview', Icon: CalendarClock, color: 'var(--warning)'      },
+  offer:     { label: 'Offer',     Icon: PartyPopper,   color: 'var(--success)'      },
+  rejected:  { label: 'Rejected',  Icon: X,             color: 'var(--danger)'       },
 }
 
 /* ── Public helpers used by App.jsx ── */
@@ -117,7 +121,7 @@ function exportPDF(entries) {
   <title>HireReady — Score History</title>
   <style>
     body { font-family: Inter, system-ui, sans-serif; font-size: 13px; color: #1a1a1a; padding: 2rem; }
-    h1 { font-size: 1.3rem; margin-bottom: 0.25rem; color: #6c63ff; }
+    h1 { font-size: 1.3rem; margin-bottom: 0.25rem; color: #5e6ad2; }
     p  { font-size: 0.8rem; color: #666; margin-bottom: 1.5rem; }
     table { width: 100%; border-collapse: collapse; }
     th { background: #f0f0f0; padding: 0.5rem 0.75rem; text-align: left; font-size: 0.72rem;
@@ -304,17 +308,17 @@ export default function ScoreHistory({ entries, onRestore, onDelete, onClear }) 
         type="button"
       >
         <span className="history-toggle-label">
-          🕒 Past Scores
+          <History size={15} aria-hidden="true" /> Past scores
           <span className="history-count">{entries.length}</span>
         </span>
-        <span className="history-chevron">{open ? '▲' : '▼'}</span>
+        <ChevronDown size={16} className={`history-chevron${open ? ' history-chevron--open' : ''}`} aria-hidden="true" />
       </button>
 
       {/* ── Single-entry delete confirmation ── */}
       {deleteConfirm && createPortal(
         <div className="history-confirm-overlay" onClick={() => setDeleteConfirm(null)}>
           <div className="history-confirm-box" onClick={(e) => e.stopPropagation()}>
-            <p className="history-confirm-msg">🗑️ Delete this entry?<br/><span className="history-confirm-filename">{deleteConfirm.resumeFileName}</span></p>
+            <p className="history-confirm-msg">Delete this entry?<br/><span className="history-confirm-filename">{deleteConfirm.resumeFileName}</span></p>
             <div className="history-confirm-actions">
               <button className="history-confirm-cancel" onClick={() => setDeleteConfirm(null)} type="button">Cancel</button>
               <button className="history-confirm-ok" onClick={handleConfirmDelete} type="button">Delete</button>
@@ -328,7 +332,7 @@ export default function ScoreHistory({ entries, onRestore, onDelete, onClear }) 
       {showExportConfirm && createPortal(
         <div className="history-confirm-overlay" onClick={() => setShowExportConfirm(false)}>
           <div className="history-confirm-box" onClick={(e) => e.stopPropagation()}>
-            <p className="history-confirm-msg">⬇️ Export history as CSV?<br/><span>All {entries.length} run{entries.length !== 1 ? 's' : ''} will be saved to a .csv file on your device.</span></p>
+            <p className="history-confirm-msg">Export history as CSV?<br/><span>All {entries.length} run{entries.length !== 1 ? 's' : ''} will be saved to a .csv file on your device.</span></p>
             <div className="history-confirm-actions">
               <button className="history-confirm-cancel" onClick={() => setShowExportConfirm(false)} type="button">Cancel</button>
               <button className="history-confirm-ok history-confirm-ok--export" onClick={handleConfirmExport} type="button">Export</button>
@@ -342,7 +346,7 @@ export default function ScoreHistory({ entries, onRestore, onDelete, onClear }) 
       {showConfirm && createPortal(
         <div className="history-confirm-overlay" onClick={handleCancelClear}>
           <div className="history-confirm-box" onClick={(e) => e.stopPropagation()}>
-            <p className="history-confirm-msg">🗑️ Clear all history?<br/><span>You'll have 5 seconds to undo before it's gone permanently.</span></p>
+            <p className="history-confirm-msg">Clear all history?<br/><span>You'll have 5 seconds to undo before it's gone permanently.</span></p>
             <div className="history-confirm-actions">
               <button className="history-confirm-cancel" onClick={handleCancelClear} type="button">Cancel</button>
               <button className="history-confirm-ok" onClick={handleConfirmClear} type="button">Clear</button>
@@ -359,7 +363,7 @@ export default function ScoreHistory({ entries, onRestore, onDelete, onClear }) 
           {clearPending && (
             <div className="history-undo-wrap">
               <div className="history-undo-text">History cleared.</div>
-              <button className="history-undo-btn" onClick={handleUndo} type="button">↩ Undo</button>
+              <button className="history-undo-btn" onClick={handleUndo} type="button"><Undo2 size={13} aria-hidden="true" /> Undo</button>
               {/* Countdown bar — re-keyed so animation restarts fresh */}
               <div className="history-undo-bar-track">
                 <div key="undo-bar" className="history-undo-bar-fill" />
@@ -409,13 +413,13 @@ export default function ScoreHistory({ entries, onRestore, onDelete, onClear }) 
                 return (
                   <div key={entry.id} className="history-entry history-entry--undo">
                     <div className="history-undo-inline-text">
-                      🗑️ <span title={entry.resumeFileName}>
+                      <Trash2 size={13} aria-hidden="true" /> <span title={entry.resumeFileName}>
                         {entry.resumeFileName.length > 30
                           ? entry.resumeFileName.slice(0, 30) + '…'
                           : entry.resumeFileName}
                       </span> deleted.
                     </div>
-                    <button className="history-undo-btn" onClick={handleUndoDelete} type="button">↩ Undo</button>
+                    <button className="history-undo-btn" onClick={handleUndoDelete} type="button"><Undo2 size={13} aria-hidden="true" /> Undo</button>
                     <div className="history-undo-bar-track history-undo-bar-track--inline">
                       <div key={`del-${entry.id}`} className="history-undo-bar-fill" />
                     </div>
@@ -430,7 +434,7 @@ export default function ScoreHistory({ entries, onRestore, onDelete, onClear }) 
                 >
                   <div className="history-entry-left">
                     {/* Best score crown */}
-                    {isBest && <span className="history-crown" title="Best score">👑</span>}
+                    {isBest && <span className="history-crown" title="Best score"><Crown size={14} aria-hidden="true" /></span>}
 
                     {/* Score bubble */}
                     <span
@@ -459,7 +463,9 @@ export default function ScoreHistory({ entries, onRestore, onDelete, onClear }) 
                           title="Cycle status: Track → Applied → Interview → Offer → clear"
                           style={statusInfo ? { borderColor: statusInfo.color, color: statusInfo.color } : {}}
                         >
-                          {statusInfo ? `${statusInfo.emoji} ${statusInfo.label}`.trim() : '＋ Track'}
+                          {statusInfo
+                            ? <><statusInfo.Icon size={12} aria-hidden="true" /> {statusInfo.label}</>
+                            : <><Plus size={12} aria-hidden="true" /> Track</>}
                         </button>
                         {/* Quick reject — only shown when actively tracking but not yet concluded */}
                         {(entryStatus === 'applied' || entryStatus === 'interview') && (
@@ -468,7 +474,8 @@ export default function ScoreHistory({ entries, onRestore, onDelete, onClear }) 
                             onClick={() => handleSetRejected(entry.id)}
                             type="button"
                             title="Mark as rejected"
-                          >✗</button>
+                            aria-label="Mark as rejected"
+                          ><X size={12} aria-hidden="true" /></button>
                         )}
                       </div>
                     </div>
@@ -490,7 +497,7 @@ export default function ScoreHistory({ entries, onRestore, onDelete, onClear }) 
                       title="Remove this entry"
                       aria-label="Delete entry"
                     >
-                      ×
+                      <X size={15} aria-hidden="true" />
                     </button>
                   </div>
                 </div>
@@ -501,10 +508,10 @@ export default function ScoreHistory({ entries, onRestore, onDelete, onClear }) 
           {!clearPending && (
             <div className="history-footer">
               <button className="history-export-btn" onClick={handleExportRequest} type="button">
-                ⬇ CSV
+                <Download size={13} aria-hidden="true" /> CSV
               </button>
               <button className="history-export-btn history-export-btn--pdf" onClick={() => exportPDF(entries)} type="button">
-                🖨 PDF
+                <Printer size={13} aria-hidden="true" /> PDF
               </button>
               <button className="history-clear-btn" onClick={handleClearRequest} type="button">
                 Clear history

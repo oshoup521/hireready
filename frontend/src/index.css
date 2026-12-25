@@ -64,7 +64,7 @@ body.dark {
   --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.35), 0 1px 2px rgba(0, 0, 0, 0.4);
   --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.5), 0 2px 6px rgba(0, 0, 0, 0.4);
   --ring: 0 0 0 1px var(--accent), 0 0 0 4px rgba(94, 106, 210, 0.28);
-  --hero-glow: rgba(94, 106, 210, 0.18);
+  --hero-glow: rgba(94, 106, 210, 0.14);
   /* Glass navbar */
   --nav-glass-bg: rgba(8, 9, 10, 0.72);
   --nav-glass-border: rgba(255, 255, 255, 0.07);
@@ -465,4 +465,17 @@ button {
    display: contents keeps it out of the layout (sticky header etc. unchanged) */
 .app-root {
   display: contents;
+}
+
+/* Theme switch: the View Transitions API cross-fades the whole page
+   (falls back to the plain colour transition where unsupported) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 280ms;
+  animation-timing-function: var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation: none; }
 }

@@ -13,11 +13,13 @@
   content: '';
   position: absolute;
   left: 50%;
-  top: -120px;
-  width: min(900px, 100vw);
-  height: 420px;
+  top: -80px;
+  width: min(760px, 100vw);
+  height: 360px;
   transform: translateX(-50%);
-  background: radial-gradient(50% 50% at 50% 50%, var(--hero-glow) 0%, transparent 100%);
+  /* Fades to fully transparent well inside the box, so no visible edge */
+  background: radial-gradient(closest-side, var(--hero-glow), transparent);
+  opacity: 0.9;
   pointer-events: none;
   z-index: -1;
 }

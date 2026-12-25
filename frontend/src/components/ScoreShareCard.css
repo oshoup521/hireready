@@ -2,7 +2,10 @@
 .share-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.75);
+  background: color-mix(in srgb, var(--bg-primary) 60%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  animation: share-fade var(--dur-base) var(--ease-out);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -13,7 +16,9 @@
 .share-modal {
   background: var(--bg-card);
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  animation: share-pop var(--dur-slow) var(--ease-out);
   padding: 1.5rem;
   width: 100%;
   max-width: 420px;
@@ -73,14 +78,14 @@
   width: 220px;
   height: 220px;
   border-radius: 50%;
-  background: rgba(108, 99, 255, 0.1);
+  background: rgba(94, 106, 210, 0.12);
   pointer-events: none;
 }
 
 .share-brand {
   font-size: 1.1rem;
   font-weight: 800;
-  color: #6c63ff;
+  color: #7c85e3;
   letter-spacing: 0.03em;
 }
 
@@ -220,4 +225,13 @@
   color: var(--text-secondary);
   text-align: center;
   margin: 0;
+}
+
+@keyframes share-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes share-pop {
+  from { opacity: 0; transform: scale(0.96) translateY(6px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .share-overlay, .share-modal { animation: none; }
 }

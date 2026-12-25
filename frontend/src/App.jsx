@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
+import { flushSync } from 'react-dom'
 import Header from './components/Header.jsx'
 import UploadSection from './components/UploadSection.jsx'
 import ReportCard from './components/ReportCard.jsx'
@@ -14,6 +15,13 @@ import AnalyzingState from './components/AnalyzingState.jsx'
 // In production VITE_API_URL is the full Render URL.
 // Locally it's empty — Vite's proxy forwards /analyze and /health to :8000.
 const API_URL = import.meta.env.VITE_API_URL || ''
+
+// Keep the mobile browser's address-bar colour in step with the theme
+function syncThemeColor(theme) {
+  document
+    .querySelector('meta[name="theme-color"]')
+    ?.setAttribute('content', theme === 'light' ? '#fbfbfc' : '#08090a')
+}
 
 
 export default function App() {
@@ -53,14 +61,25 @@ export default function App() {
     const initial = saved || systemPreferred
     setTheme(initial)
     document.body.className = initial
+    syncThemeColor(initial)
   }, [])
 
   // Toggle between dark and light theme
   function toggleTheme() {
     const next = theme === 'dark' ? 'light' : 'dark'
-    setTheme(next)
-    document.body.className = next
+    const apply = () => {
+      // flushSync so React paints the new icon inside the same transition frame
+      flushSync(() => setTheme(next))
+      document.body.className = next
+      syncThemeColor(next)
+    }
     localStorage.setItem('hireready-theme', next)
+    // Cross-fade the whole page where the browser supports View Transitions
+    if (document.startViewTransition && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.startViewTransition(apply)
+    } else {
+      apply()
+    }
   }
 
   // Reset everything so the user can start a fresh analysis

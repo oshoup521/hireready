@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { AlertCircle, Check } from 'lucide-react'
 import './BackendGate.css'
 
 /**
@@ -173,7 +174,7 @@ export default function BackendGate({ apiUrl, onBlockingChange }) {
 
         {status === GATE_STATUS.READY && (
           <>
-            <span className="backend-gate-check" aria-hidden="true">✓</span>
+            <span className="backend-gate-check" aria-hidden="true"><Check size={18} /></span>
             <h2 id="backend-gate-title" className="backend-gate-title">Server is ready</h2>
             <p id="backend-gate-text" className="backend-gate-text" aria-live="polite">
               You're good to go.
@@ -183,7 +184,7 @@ export default function BackendGate({ apiUrl, onBlockingChange }) {
 
         {status === GATE_STATUS.ERROR && (
           <>
-            <span className="backend-gate-warn" aria-hidden="true">!</span>
+            <span className="backend-gate-warn" aria-hidden="true"><AlertCircle size={18} /></span>
             <h2 id="backend-gate-title" className="backend-gate-title">The server hasn't started yet</h2>
             <p id="backend-gate-text" className="backend-gate-text" aria-live="assertive">
               It's taking longer than usual. Give it another try.
