@@ -1,0 +1,172 @@
+/* =========================================================
+   BackendGate — full-screen blurred cold-start loader
+   ========================================================= */
+
+/* Overlay: covers the whole viewport and blurs the app behind it */
+.backend-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 10000; /* above every other layer, incl. report modals */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  background: color-mix(in srgb, var(--bg-primary) 55%, transparent);
+  backdrop-filter: blur(10px) saturate(120%);
+  -webkit-backdrop-filter: blur(10px) saturate(120%);
+  animation: gate-fade-in 0.3s ease;
+}
+
+/* Present during the first ~1.5 s so clicks are swallowed, but paints nothing */
+.backend-gate--invisible {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  animation: none;
+}
+
+.backend-gate--fading {
+  animation: gate-fade-out 0.4s ease forwards;
+}
+
+/* Centre card */
+.backend-gate-card {
+  width: 100%;
+  max-width: 22rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 2rem 1.75rem 1.75rem;
+  text-align: center;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 1.25rem;
+  box-shadow: 0 20px 60px color-mix(in srgb, var(--text-primary) 18%, transparent);
+  animation: gate-pop 0.35s cubic-bezier(0.33, 1, 0.68, 1);
+  transition: border-color 0.3s ease;
+}
+
+.backend-gate-card--ready {
+  border-color: var(--success);
+}
+
+.backend-gate-card--error {
+  border-color: var(--danger);
+}
+
+.backend-gate-logo {
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-bottom: 0.25rem;
+}
+
+/* Spinner while waking */
+.backend-gate-spinner {
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 3px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+/* Round status icons for ready / error */
+.backend-gate-check,
+.backend-gate-warn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  font-weight: 700;
+  animation: gate-pop 0.35s cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+.backend-gate-check {
+  color: var(--success);
+  background: color-mix(in srgb, var(--success) 18%, transparent);
+}
+
+.backend-gate-warn {
+  color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 18%, transparent);
+}
+
+.backend-gate-title {
+  margin: 0.25rem 0 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.backend-gate-text {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.backend-gate-elapsed {
+  margin: 0.25rem 0 0;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-secondary);
+}
+
+.backend-gate-retry {
+  margin-top: 0.5rem;
+  padding: 0.55rem 1.5rem;
+  border: none;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.backend-gate-retry:hover {
+  background: var(--accent-light);
+}
+
+.backend-gate-retry:focus-visible {
+  outline: 2px solid var(--accent-light);
+  outline-offset: 3px;
+}
+
+@keyframes gate-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes gate-fade-out {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+
+@keyframes gate-pop {
+  from { opacity: 0; transform: scale(0.94); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backend-gate,
+  .backend-gate-card,
+  .backend-gate-check,
+  .backend-gate-warn {
+    animation: none;
+  }
+  .backend-gate--fading {
+    animation: gate-fade-out 0.01s forwards;
+  }
+}
+
+@media print {
+  .backend-gate {
+    display: none !important;
+  }
+}
