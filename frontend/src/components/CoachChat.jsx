@@ -2,6 +2,10 @@ import { useState, useRef, useEffect } from 'react'
 import ReactMarkdown from 'react-markdown'
 import './CoachChat.css'
 
+// Intro hint: remembered per device, and hides itself after this long
+const HINT_SEEN_KEY = 'hireready-coach-hint-seen'
+const HINT_AUTO_HIDE_MS = 7000
+
 /**
  * CoachChat — inline chatbot panel rendered below the ReportCard.
  * Sends the full score report with every request so the backend's system
@@ -45,13 +49,27 @@ export default function CoachChat({ report, apiUrl, rewriteRequest, onRewriteHan
   // backend ever omits the field (older reports in localStorage history).
   const isAtsOnly = report?.mode === 'resume_only'
   const starterChips = isAtsOnly ? CHIPS_ATS_ONLY : CHIPS_WITH_JD
-  // Show hint on mount; once dismissed (X clicked or panel opened) it stays gone.
-  const [showHint, setShowHint] = useState(true)
+  // Intro hint: shown once per device. Dismissing it (X, opening the coach,
+  // or the auto-hide timer) is remembered, so it doesn't come back on every
+  // new report and cover the page again.
+  const [showHint, setShowHint] = useState(() => {
+    try { return localStorage.getItem(HINT_SEEN_KEY) !== '1' } catch { return true }
+  })
+  const [hintLeaving, setHintLeaving] = useState(false)
   const scrollRef = useRef(null)
 
   function dismissHint() {
+    try { localStorage.setItem(HINT_SEEN_KEY, '1') } catch { /* private mode */ }
     setShowHint(false)
   }
+
+  // Auto-hide the hint after a few seconds with a short fade-out
+  useEffect(() => {
+    if (!showHint) return
+    const fade = setTimeout(() => setHintLeaving(true), HINT_AUTO_HIDE_MS)
+    const hide = setTimeout(dismissHint, HINT_AUTO_HIDE_MS + 250)
+    return () => { clearTimeout(fade); clearTimeout(hide) }
+  }, [showHint])
 
   // Auto-scroll chat to the newest message (only when the panel is open)
   useEffect(() => {
@@ -139,7 +157,7 @@ export default function CoachChat({ report, apiUrl, rewriteRequest, onRewriteHan
     <>
       {/* First-time intro hint — speech-bubble next to the FAB */}
       {showHint && !isOpen && (
-        <div className="coach-hint" role="status">
+        <div className={`coach-hint${hintLeaving ? ' coach-hint--leaving' : ''}`} role="status">
           <button
             type="button"
             className="coach-hint__close"
